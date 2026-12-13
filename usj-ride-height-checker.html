@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USJ Ride Height Checker | Universal Studios Japan with Kids | Ziyu</title>
+<meta name="description" content="Enter a child's height to check 17 Universal Studios Japan attractions, from Yoshi's Adventure to Mario Kart. See who needs a supervising guest.">
+<link rel="canonical" href="https://www.ziyu.co/usj-ride-height-checker">
+<meta property="og:type" content="website">
+<meta property="og:title" content="USJ Ride Height Checker">
+<meta property="og:description" content="Check ride height rules at Universal Studios Japan before your family visit.">
+<meta property="og:url" content="https://www.ziyu.co/usj-ride-height-checker">
+<style>
+:root{color-scheme:light;--paper:#f5f3ee;--ink:#222823;--muted:#505950;--border:#dcded2;--green:#204633;--soft:#e6efdc;--white:#fffcf6}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif}
+.wrap{max-width:890px;margin:auto;padding:0 24px} a{color:#235543;text-underline-offset:3px} button,input{font:inherit} :focus-visible{outline:3px solid #3762a0;outline-offset:3px}
+header{padding:18px 0;border-bottom:1px solid var(--border)} header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-family:Georgia,serif;font-size:25px;font-weight:700;text-decoration:none;color:var(--ink)} .tag,.eyebrow,.area{letter-spacing:.12em;text-transform:uppercase;font-size:.7rem;font-weight:750;color:var(--green)}
+main{padding-block:32px 46px!important} h1,h2,h3,p{margin:0} h1{font:700 clamp(2.4rem,7.5vw,4.65rem)/.98 Georgia,serif;letter-spacing:-.055em;margin:9px 0 12px} h2{font-size:1.15rem} h3{font-size:1.01rem;line-height:1.22} .intro{color:var(--muted);max-width:62ch}
+.hero{display:grid;grid-template-columns:1fr 155px;align-items:center;gap:20px;margin-bottom:22px} .stamp{width:100%;height:auto;color:var(--green)}
+.panel{background:var(--soft);border:1px solid #cdd9c2;border-radius:20px;padding:18px 20px;margin-bottom:18px}
+.controls,.entry,.quick,.summary,.filter{display:flex;align-items:center;gap:9px;flex-wrap:wrap} .controls{justify-content:space-between;align-items:flex-end} label{font-weight:750} .hint,.note,.foot,small{color:var(--muted);font-size:.85rem} .entry{margin-top:6px} input[type=number]{width:105px;background:white;color:var(--ink);border:1px solid #889983;border-radius:9px;padding:7px 9px}
+button{cursor:pointer;border:1px solid #9fad99;background:var(--white);color:var(--green);border-radius:999px;padding:6px 12px;min-height:40px} button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.quick{margin-top:12px}.summary{margin-top:14px;padding-top:12px;border-top:1px solid #c6d4bc;font-weight:700;color:var(--green)} .filter{margin-top:8px;font-size:.86rem}.filter label{font-weight:550}
+section{margin-top:15px} .rides{list-style:none;margin:8px 0 0;padding:0;border:1px solid var(--border);border-radius:15px;overflow:hidden;background:var(--white)}
+.ride{padding:12px 15px;display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,auto);gap:8px 16px;align-items:center} .ride+.ride{border-top:1px solid var(--border)}
+.ride .note{margin-top:3px} .rule{display:grid;justify-items:end;text-align:right;font-size:.83rem} .badge{margin-top:4px;font-size:.72rem;line-height:1.25;padding:4px 8px;border-radius:30px;background:#e6efe1;color:#19472f;font-weight:750} .ride[data-state=blocked] .badge{background:#f4e8dd;color:#743c25}
+.foot{margin-top:20px;padding-top:14px;border-top:1px solid var(--border)} .foot p+p{margin-top:8px}
+@media(max-width:550px){.wrap{padding-inline:16px}.tag{font-size:.59rem}.hero{grid-template-columns:1fr 66px;gap:5px}.panel{padding:14px}.ride{grid-template-columns:1fr;padding:11px 12px}.rule{justify-items:start;text-align:left;display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap}.badge{margin-top:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="https://www.ziyu.co/">Ziyu</a><span class="tag">Japan with kids · Osaka</span></div></header>
+<main class="wrap">
+<div class="hero">
+<div><p class="eyebrow">Universal Studios Japan · Family planner</p><h1>USJ Ride Height Checker</h1><p class="intro">Can they ride Yoshi’s Adventure, Mario Kart or the Donkey Kong coaster? Enter a height to see which rides fit and when a supervising guest is required.</p></div>
+<svg class="stamp" viewBox="0 0 152 132" fill="none" aria-hidden="true"><rect x="19" y="17" width="115" height="98" rx="18" fill="#e6efdc"/><path d="M40 33v67m0-64h15m-15 12h8m-8 12h15m-15 12h8m-8 12h15m-15 12h8M63 91c17-3 16-33 30-38 13-4 18 15 32 6M63 99c17-3 17-32 31-36 11-3 17 13 31 5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="m81 66 8 5m9-17-1 8m16-2-3 8m-39 9 8 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="110" cy="37" r="5" fill="#edb768"/></svg>
+</div>
+<div class="panel" id="checker" hidden>
+<div class="controls"><div><label for="height">Rider height</label><div class="entry"><input id="height" type="number" min="1" max="260" step="any" inputmode="decimal" value="103" aria-describedby="height-hint"><strong>cm</strong></div></div>
+<p class="hint" id="height-hint">Use the measured height, not a rounded-up estimate.</p></div>
+<div class="quick" aria-label="Example heights"><button type="button" data-height="92">92 cm</button><button type="button" data-height="103">103 cm</button><button type="button" data-height="107">107 cm</button><button type="button" data-height="122">122 cm</button><button type="button" data-height="132">132 cm</button></div>
+<p class="summary" id="summary" aria-live="polite"></p>
+<div class="filter"><input id="hide-blocked" type="checkbox"><label for="hide-blocked">Hide rides outside this height range</label></div>
+</div>
+<noscript><p>The interactive filter requires JavaScript. The height rules for all listed rides are below.</p></noscript>
+<section><h2>Height rules for 17 attractions</h2><ul class="rides">
+<li class="ride" data-min="92" data-comp="122" data-max="0"><div><p class="area">SUPER NINTENDO WORLD</p><h3>Yoshi’s Adventure</h3><p class="note">A gentle ride above the Mushroom Kingdom.</p></div><div class="rule"><strong>92 cm minimum</strong><small>Supervising guest under 122 cm</small><span class="badge" hidden></span></div></li>
+<li class="ride" data-min="107" data-comp="122" data-max="0"><div><p class="area">SUPER NINTENDO WORLD</p><h3>Mario Kart: Koopa’s Challenge</h3><p class="note">A racing attraction inside Bowser’s Castle.</p></div><div class="rule"><strong>107 cm minimum</strong><small>Supervising guest under 122 cm</small><span class="badge" hidden></span></div></li>
+<li class="ride" data-min="107" data-comp="122" data-max="0"><div><p class="area">SUPER NINTENDO WORLD</p><h3>Mine Cart Madness</h3><p class="note">The Donkey Kong mine-cart coaster.</p></div><div class="rule"><strong>107 cm minimum</strong><small>Supervising guest under 122 cm</small><span class="badge" hidden></span></div></li>
+<li class="ride" data-min="0" data-comp="122" data-max="0"><div><p class="area">Minion Park</p><h3>Villain-Con Minion Blast</h3><p class="note">An interactive game on a moving walkway.</p></div><div class="rule"><strong>No height minimum</strong><small>Supervising guest under 122 cm</small><span class="badge" hidden></span></div></li>
+<li class="ride" data-min="102" data-comp="122" data-max="0"><div><p class="area">Minion Park</p><h3>Despicable Me: Minion Mayhem</h3><p class="note">A motion-simulator adventure.</p></div><div class="rule"><strong>102 cm minimum</strong><small>Supervising guest under 122 cm</small><span class="badge" hidden></span></div></li>
+<li class="ride" data-min="92" data-comp="122" data-max="0"><div><p class="area">Minion Park</p><h3>Freeze Ray Sliders</h3><p class="note">A spinning family ride.</p></div><div class="rule"><strong>92 cm minimum</strong><small>Supervising guest under 122 cm</small><span class="badge" hidden></span></div></li>
+<li class="ride" data-min="92" data-comp="122" data-max="195"><div><p class="area">The Wizarding World of Harry Potter</p><h3>Flight of the Hippogriff</h3><p class="note">A family coaster with a 195 cm maximum.</p></div><div class="rule"><strong>92–195 cm</strong><small>Supervising guest under 122 cm</small><span class="badge" hidden></span></div></li>
+<li class="ride" data-min="122" data-comp="0" data-max="0"><div><p class="area">The Wizarding World of Harry Potter</p><h3>Harry Potter and the Forbidden Journey</h3><p class="note">An indoor ride inside Hogwarts Castle.</p></div><div class="rule"><strong>122 cm minimum</strong><span class="badge" hidden></span></div></li>
+<li class="ride" data-min="92" data-comp="122" data-max="0"><div><p class="area">Universal Wonderland</p><h3>Snoopy’s Flying Ace Adventure</h3><p class="note">A family coaster.</p></div><div class="rule"><strong>92 cm minimum</strong><small>Supervising guest under 122 cm</small><span class="badge" hidden></span></div></li>
+<li class="ride" data-min="92" data-comp="122" data-max="0"><div><p class="area">Universal Wonderland</p><h3>The Flying Snoopy</h3><p class="note">A junior flying ride.</p></div><div class="rule"><strong>92 cm minimum</strong><small>Supervising guest under 122 cm</small><span class="badge" hidden></span></div></li>
+<li class="ride" data-min="0" data-comp="122" data-max="0"><div><p class="area">Universal Wonderland</p><h3>Hello Kitty’s Cupcake Dream</h3><p class="note">Riders must sit upright without help.</p></div><div class="rule"><strong>No height minimum</strong><small>Supervising guest under 122 cm</small><span class="badge" hidden></span></div></li>
+<li class="ride" data-min="0" data-comp="122" data-max="0"><div><p class="area">Amity Village</p><h3>JAWS</h3><p class="note">Riders must sit upright without help.</p></div><div class="rule"><strong>No height minimum</strong><small>Supervising guest under 122 cm</small><span class="badge" hidden></span></div></li>
+<li class="ride" data-min="107" data-comp="122" data-max="0"><div><p class="area">Jurassic Park</p><h3>Jurassic Park – The Ride</h3><p class="note">A water ride with a steep drop.</p></div><div class="rule"><strong>107 cm minimum</strong><small>Supervising guest under 122 cm</small><span class="badge" hidden></span></div></li>
+<li class="ride" data-min="132" data-comp="0" data-max="198"><div><p class="area">Jurassic Park</p><h3>The Flying Dinosaur</h3><p class="note">A flying coaster with a 198 cm maximum.</p></div><div class="rule"><strong>132–198 cm</strong><span class="badge" hidden></span></div></li>
+<li class="ride" data-min="102" data-comp="122" data-max="0"><div><p class="area">Hollywood</p><h3>Space Fantasy – The Ride</h3><p class="note">Check the park calendar for closures or temporary overlays.</p></div><div class="rule"><strong>102 cm minimum</strong><small>Supervising guest under 122 cm</small><span class="badge" hidden></span></div></li>
+<li class="ride" data-min="132" data-comp="0" data-max="0"><div><p class="area">Hollywood</p><h3>Hollywood Dream – The Ride</h3><p class="note">An outdoor roller coaster.</p></div><div class="rule"><strong>132 cm minimum</strong><span class="badge" hidden></span></div></li>
+<li class="ride" data-min="132" data-comp="0" data-max="0"><div><p class="area">Hollywood</p><h3>Hollywood Dream – The Ride: Backdrop</h3><p class="note">The backward-facing version.</p></div><div class="rule"><strong>132 cm minimum</strong><span class="badge" hidden></span></div></li>
+</ul></section>
+<div class="foot"><p>Independent planning tool, not affiliated with USJ. Height is only one requirement. Some rides also require independent sitting or a particular restraint fit. USJ defines who qualifies as a supervising guest; staff have the final say.</p><p>This tool does not check ride closures or park-area entry requirements. <a href="https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction">Official USJ height restrictions</a> · <a href="https://www.usj.co.jp/web/en/us/service-guide/safe">USJ attraction safety guide</a>. Rules checked 13 December 2026.</p></div>
+</main>
+<script>
+"use strict";
+const panel=document.querySelector("#checker");
+const height=document.querySelector("#height");
+const checkbox=document.querySelector("#hide-blocked");
+const summary=document.querySelector("#summary");
+const rows=Array.from(document.querySelectorAll(".ride"));
+const buttons=Array.from(document.querySelectorAll("[data-height]"));
+function rideVerdict(cm,min,comp,max){
+  if(cm<min)return ["blocked","Needs "+min+" cm"];
+  if(max && cm>max)return ["blocked","Over "+max+" cm maximum"];
+  if(comp && cm<comp)return ["accompanied","With a supervising guest"];
+  return ["within","Height requirement met"];
+}
+function render(){
+  const cm=height.valueAsNumber;
+  const valid=!height.validity.badInput && Number.isFinite(cm) && cm>=1 && cm<=260;
+  height.setAttribute("aria-invalid",String(!valid && (height.value!==""||height.validity.badInput)));
+  buttons.forEach(b=>b.setAttribute("aria-pressed",String(valid && +b.dataset.height===cm)));
+  checkbox.disabled=!valid;
+  let accompanied=0,within=0,blocked=0;
+  for(const row of rows){
+    const badge=row.querySelector(".badge");
+    row.hidden=false;
+    badge.hidden=!valid;
+    if(!valid){delete row.dataset.state; continue;}
+    const [state,label]=rideVerdict(cm,+row.dataset.min,+row.dataset.comp,+row.dataset.max);
+    row.dataset.state=state;
+    badge.textContent=label;
+    if(state==="accompanied")accompanied++;
+    else if(state==="within")within++;
+    else blocked++;
+    row.hidden=checkbox.checked && state==="blocked";
+  }
+  summary.textContent=valid
+    ? cm+" cm: "+(within+accompanied)+" of "+rows.length+" meet the height rules · "+accompanied+" with a supervising guest · "+blocked+" outside the height range."
+    : "Enter a height from 1 to 260 cm to filter the rides.";
+}
+height.addEventListener("input",render);
+checkbox.addEventListener("change",render);
+for(const button of buttons)button.addEventListener("click",()=>{height.value=button.dataset.height;render();});
+render();
+panel.hidden=false;
+</script>
+</body>
+</html>
