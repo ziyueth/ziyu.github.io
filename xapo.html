@@ -1,1632 +1,220 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Xapo Bank Guide & Referral | Bitcoin, USD and Global Spending | Ziyu.co</title>
-    <meta name="description" content="An independent multilingual guide to Xapo Bank: regulated USD banking, Bitcoin services, conversion, global transfers, card spending and referral terms." />
-
-    <style>
-      :root {
-        --bg: #f5f3ee;
-        --panel: #faf9f6;
-        --panel-strong: #f0ede7;
-        --text: #1a1a1a;
-        --muted: #5c5c5c;
-        --line: #e0dbd3;
-        --accent: #0f766e;
-        --accent-light: #14b8a6;
-        --gold: #d4a574;
-        --radius: 24px;
-        --shadow: 0 20px 50px rgba(0,0,0,0.08);
-        --shadow-hover: 0 30px 60px rgba(0,0,0,0.12);
-      }
-
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-        color: var(--text);
-        background: var(--bg);
-        line-height: 1.7;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      html[dir="rtl"] body {
-        font-family: "Noto Sans Arabic", Tahoma, Arial, sans-serif;
-      }
-
-      html[dir="rtl"] .hero-content,
-      html[dir="rtl"] .referral-card,
-      html[dir="rtl"] .benefits-card,
-      html[dir="rtl"] .feature-panel,
-      html[dir="rtl"] .quote-section,
-      html[dir="rtl"] .footer {
-        direction: rtl;
-        text-align: right;
-      }
-
-      html[dir="rtl"] .problem-item,
-      html[dir="rtl"] .benefit-item {
-        flex-direction: row-reverse;
-      }
-
-      html[dir="rtl"] .feature-panel ul {
-        padding-right: 22px;
-        padding-left: 0;
-      }
-
-      /* Animations */
-      @keyframes fadeInUp {
-        from { opacity: 0; transform: translateY(30px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-
-      @keyframes pulse {
-        0%, 100% { transform: scale(1); }
-        50% { transform: scale(1.05); }
-      }
-
-      @keyframes shimmer {
-        0% { background-position: -200% 0; }
-        100% { background-position: 200% 0; }
-      }
-
-      .animate-in {
-        animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        opacity: 0;
-      }
-
-      .animate-in:nth-child(1) { animation-delay: 0.1s; }
-      .animate-in:nth-child(2) { animation-delay: 0.2s; }
-      .animate-in:nth-child(3) { animation-delay: 0.3s; }
-      .animate-in:nth-child(4) { animation-delay: 0.4s; }
-
-      /* Layout */
-      .shell {
-        width: min(1120px, calc(100% - 32px));
-        margin: 0 auto;
-        padding: 28px 0 56px;
-      }
-
-      /* Topbar */
-      .topbar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        z-index: 100;
-        background: rgba(245, 243, 238, 0.9);
-        backdrop-filter: blur(20px);
-        border-bottom: 1px solid rgba(224, 219, 211, 0.6);
-      }
-
-      .topbar-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-        min-height: 64px;
-        padding: 0 16px;
-        width: min(1120px, calc(100% - 32px));
-        margin: 0 auto;
-      }
-
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        text-decoration: none;
-        color: var(--text);
-        flex-shrink: 0;
-      }
-
-      .brand-mark {
-        width: 48px;
-        height: 48px;
-        border-radius: 12px;
-        background: white;
-        color: white;
-        display: grid;
-        place-items: center;
-        font-weight: 700;
-        font-size: 0.85rem;
-        overflow: hidden;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        flex-shrink: 0;
-      }
-
-      .brand-mark img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-      }
-
-      .brand-copy {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-        word-break: break-word;
-        max-width: 100%;
-      }
-
-      .brand-copy strong {
-        display: block;
-        font-size: 1.1rem;
-        font-weight: 600;
-        line-height: 1.2;
-        white-space: normal;
-      }
-
-      .brand-copy span {
-        color: var(--muted);
-        font-size: 0.85rem;
-        line-height: 1.3;
-        white-space: normal;
-        word-break: break-word;
-      }
-
-      .nav {
-        display: flex;
-        gap: 8px;
-      }
-
-      .nav a {
-        text-decoration: none;
-        color: var(--muted);
-        font-size: 0.9rem;
-        padding: 8px 14px;
-        border-radius: 999px;
-        transition: all 0.2s ease;
-      }
-
-      .nav a:hover {
-        color: var(--text);
-        background: var(--panel-strong);
-      }
-
-      /* Hero Section */
-      .hero {
-        margin-top: 100px;
-        background: linear-gradient(135deg, var(--panel) 0%, var(--panel-strong) 100%);
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        box-shadow: var(--shadow);
-        overflow: hidden;
-        position: relative;
-      }
-
-      .hero::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 4px;
-        background: linear-gradient(90deg, var(--accent), var(--accent-light), var(--gold));
-      }
-
-      .hero-top {
-        display: flex;
-        justify-content: flex-end;
-        align-items: center;
-        gap: 20px;
-        padding: 12px 32px;
-        background: rgba(255,255,255,0.5);
-        flex-wrap: wrap;
-      }
-
-      .language-switcher {
-        position: relative;
-      }
-
-      .language-switcher select {
-        border: 1px solid var(--line);
-        background: var(--panel);
-        color: var(--text);
-        border-radius: 8px;
-        padding: 8px 12px;
-        cursor: pointer;
-        font: inherit;
-        font-size: 0.9rem;
-        transition: all 0.2s ease;
-        min-width: 100px;
-        appearance: none;
-        -webkit-appearance: none;
-        -moz-appearance: none;
-        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-        background-repeat: no-repeat;
-        background-position: right 8px center;
-        background-size: 1.2em;
-        padding-right: 32px;
-      }
-
-      .language-switcher select:hover {
-        background-color: rgba(0, 0, 0, 0.05);
-        border-color: var(--accent);
-      }
-
-      .language-switcher select:focus {
-        outline: none;
-        border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
-      }
-
-      /* Hero Main */
-      .hero-main {
-        display: grid;
-        grid-template-columns: 1.3fr 1fr;
-        gap: 40px;
-        padding: 48px;
-      }
-
-      .hero-content {
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
-      }
-
-      .reward-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 10px 20px;
-        background: linear-gradient(135deg, #fef3c7, #fde68a);
-        border: 1px solid #f59e0b;
-        border-radius: 999px;
-        color: #92400e;
-        font-size: 0.95rem;
-        font-weight: 600;
-        width: fit-content;
-      }
-
-      .reward-badge::before {
-        content: '💰';
-      }
-
-      h1 {
-        font-size: clamp(2.2rem, 5vw, 3.5rem);
-        line-height: 1.1;
-        letter-spacing: -0.03em;
-        font-weight: 700;
-        margin: 0;
-      }
-
-      .hero-intro {
-        font-size: 1.15rem;
-        line-height: 1.8;
-        color: var(--muted);
-      }
-
-      .hero-intro strong {
-        color: var(--text);
-      }
-
-      /* Problems Xapo Solves */
-      .problems-section {
-        margin: 24px 0;
-      }
-
-      .problems-title {
-        font-size: 0.9rem;
-        font-weight: 600;
-        color: var(--muted);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        margin-bottom: 16px;
-      }
-
-      .problem-list {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-
-      .problem-item {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-        padding: 16px;
-        background: rgba(255,255,255,0.6);
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        transition: all 0.2s ease;
-      }
-
-      .problem-item:hover {
-        background: white;
-        transform: translateX(4px);
-      }
-
-      .problem-icon {
-        width: 32px;
-        height: 32px;
-        background: var(--accent);
-        color: white;
-        border-radius: 8px;
-        display: grid;
-        place-items: center;
-        font-size: 1rem;
-        flex-shrink: 0;
-      }
-
-      .problem-text strong {
-        display: block;
-        color: var(--text);
-        margin-bottom: 4px;
-      }
-
-      .problem-text span {
-        font-size: 0.9rem;
-        color: var(--muted);
-      }
-
-      /* CTA Section */
-      .cta-section {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        margin-top: 8px;
-      }
-
-      .button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        text-decoration: none;
-        border-radius: 999px;
-        padding: 16px 28px;
-        font-weight: 600;
-        font-size: 1rem;
-        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        cursor: pointer;
-        border: none;
-      }
-
-      .button-primary {
-        background: linear-gradient(135deg, var(--accent), #115e59);
-        color: white;
-        box-shadow: 0 10px 30px rgba(15, 118, 110, 0.3);
-      }
-
-      .button-primary:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 15px 40px rgba(15, 118, 110, 0.4);
-      }
-
-      .button-secondary {
-        background: white;
-        color: var(--text);
-        border: 2px solid var(--line);
-      }
-
-      .button-secondary:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-      }
-
-      .hero-note {
-        padding: 16px 20px;
-        background: rgba(15, 118, 110, 0.08);
-        border: 1px solid rgba(15, 118, 110, 0.2);
-        border-radius: 12px;
-        color: var(--muted);
-        font-size: 0.9rem;
-        line-height: 1.6;
-      }
-
-      /* Referral Card */
-      .referral-card-wrapper {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-      }
-
-      .referral-card {
-        background: linear-gradient(160deg, #0f766e 0%, #115e59 50%, #134e4a 100%);
-        color: white;
-        border-radius: 20px;
-        padding: 32px;
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 20px 50px rgba(15, 118, 110, 0.3);
-      }
-
-      .referral-card::before {
-        content: '';
-        position: absolute;
-        top: -50%;
-        right: -50%;
-        width: 100%;
-        height: 100%;
-        background: radial-gradient(circle, rgba(255,255,255,0.1), transparent 60%);
-      }
-
-      .referral-card-badge {
-        display: inline-flex;
-        padding: 8px 16px;
-        border-radius: 999px;
-        background: rgba(255,255,255,0.15);
-        color: rgba(255,255,255,0.9);
-        font-size: 0.85rem;
-        margin-bottom: 20px;
-        position: relative;
-      }
-
-      .referral-card h2 {
-        margin: 0 0 12px;
-        font-size: 1.6rem;
-        line-height: 1.3;
-        position: relative;
-      }
-
-      .referral-card > p {
-        margin: 0 0 24px;
-        opacity: 0.9;
-        line-height: 1.7;
-        position: relative;
-      }
-
-      .code-box {
-        background: rgba(255,255,255,0.1);
-        border: 1px solid rgba(255,255,255,0.2);
-        border-radius: 16px;
-        padding: 20px;
-        position: relative;
-      }
-
-      .code-box-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 12px;
-      }
-
-      .code-box-label {
-        font-size: 0.85rem;
-        opacity: 0.8;
-      }
-
-      .code-value {
-        font-family: 'SF Mono', Monaco, monospace;
-        font-size: 1.5rem;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-align: center;
-        padding: 16px;
-        background: rgba(0,0,0,0.2);
-        border-radius: 12px;
-        margin-bottom: 16px;
-      }
-
-      .copy-btn {
-        width: 100%;
-        padding: 14px;
-        background: white;
-        color: var(--accent);
-        border: none;
-        border-radius: 999px;
-        font: inherit;
-        font-weight: 700;
-        font-size: 1rem;
-        cursor: pointer;
-        transition: all 0.2s ease;
-      }
-
-      .copy-btn:hover {
-        transform: scale(1.02);
-        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-      }
-
-      .link-box {
-        margin-top: 16px;
-        padding-top: 16px;
-        border-top: 1px solid rgba(255,255,255,0.1);
-      }
-
-      .link-box-label {
-        font-size: 0.85rem;
-        opacity: 0.8;
-        margin-bottom: 8px;
-      }
-
-      .link-box a {
-        color: rgba(255,255,255,0.9);
-        text-decoration: underline;
-        text-decoration-color: rgba(255,255,255,0.3);
-        word-break: break-all;
-        font-size: 0.9rem;
-      }
-
-      .link-box a:hover {
-        color: white;
-      }
-
-      .copy-feedback {
-        margin-top: 12px;
-        min-height: 1.5em;
-        font-size: 0.95rem;
-        color: #6ee7b7;
-        text-align: center;
-      }
-
-      /* Benefits Card */
-      .benefits-card {
-        background: white;
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        padding: 24px;
-      }
-
-      .benefits-card h3 {
-        margin: 0 0 16px;
-        font-size: 1.1rem;
-        color: var(--text);
-      }
-
-      .benefit-item {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 12px 0;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .benefit-item:last-child {
-        border-bottom: none;
-      }
-
-      .benefit-icon {
-        width: 36px;
-        height: 36px;
-        background: rgba(15, 118, 110, 0.1);
-        border-radius: 10px;
-        display: grid;
-        place-items: center;
-        font-size: 1.1rem;
-      }
-
-      .benefit-text {
-        flex: 1;
-      }
-
-      .benefit-text strong {
-        display: block;
-        font-size: 0.95rem;
-        color: var(--text);
-      }
-
-      .benefit-text span {
-        font-size: 0.85rem;
-        color: var(--muted);
-      }
-
-      /* Features Section */
-      .features-section {
-        margin-top: 24px;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
-      }
-
-      .feature-panel {
-        background: white;
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        padding: 28px;
-        box-shadow: var(--shadow);
-        transition: all 0.3s ease;
-        animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        opacity: 0;
-      }
-
-      .feature-panel:nth-child(1) { animation-delay: 0.1s; }
-      .feature-panel:nth-child(2) { animation-delay: 0.2s; }
-      .feature-panel:nth-child(3) { animation-delay: 0.3s; }
-
-      .feature-panel:hover {
-        box-shadow: var(--shadow-hover);
-        transform: translateY(-4px);
-      }
-
-      .feature-icon {
-        width: 48px;
-        height: 48px;
-        background: linear-gradient(135deg, var(--accent), var(--accent-light));
-        border-radius: 12px;
-        display: grid;
-        place-items: center;
-        font-size: 1.5rem;
-        margin-bottom: 20px;
-      }
-
-      .feature-panel h3 {
-        margin: 0 0 12px;
-        font-size: 1.2rem;
-        font-weight: 600;
-      }
-
-      .feature-panel p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.95rem;
-        line-height: 1.7;
-      }
-
-      .feature-panel ul {
-        margin: 16px 0 0;
-        padding-left: 20px;
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
-      .feature-panel li {
-        margin-bottom: 8px;
-      }
-
-      /* Quote Section */
-      .quote-section {
-        margin-top: 24px;
-        padding: 32px;
-        background: linear-gradient(135deg, var(--panel-strong) 0%, var(--panel) 100%);
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        animation-delay: 0.4s;
-        opacity: 0;
-      }
-
-      .quote-section blockquote {
-        margin: 0;
-        font-size: 1.1rem;
-        line-height: 1.8;
-        color: var(--muted);
-        font-style: italic;
-        text-align: center;
-      }
-
-      /* Footer */
-      .footer {
-        margin-top: 40px;
-        padding: 32px;
-        background: white;
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        text-align: center;
-        animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        animation-delay: 0.5s;
-        opacity: 0;
-      }
-
-      .footer p {
-        margin: 0 0 16px;
-        color: var(--muted);
-        font-size: 0.95rem;
-        line-height: 1.7;
-      }
-
-      .footer-links {
-        display: flex;
-        gap: 24px;
-        justify-content: center;
-        flex-wrap: wrap;
-      }
-
-      .footer-links a {
-        color: var(--text);
-        text-decoration: none;
-        font-weight: 500;
-        transition: color 0.2s ease;
-      }
-
-      .footer-links a:hover {
-        color: var(--accent);
-      }
-
-      /* Responsive */
-      @media (max-width: 1024px) {
-        .hero-main {
-          grid-template-columns: 1fr;
-        }
-
-        .features-section {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      @media (max-width: 768px) {
-        .hero-main {
-          padding: 32px 24px;
-        }
-
-        .hero-top {
-          flex-direction: column;
-          align-items: flex-start;
-          padding: 16px 24px;
-        }
-
-        .language-switcher {
-          width: 100%;
-        }
-
-        .nav {
-          display: none;
-        }
-
-        .code-value {
-          font-size: 1.2rem;
-        }
-
-        .brand-copy strong {
-          font-size: 1rem;
-        }
-
-        .brand-copy span {
-          font-size: 0.8rem;
-        }
-      }
-
-      @media (max-width: 480px) {
-        .topbar-inner {
-          padding: 0 12px;
-          gap: 12px;
-        }
-
-        .brand-mark {
-          width: 40px;
-          height: 40px;
-        }
-
-        .brand-copy strong {
-          font-size: 0.95rem;
-        }
-
-        .brand-copy span {
-          font-size: 0.75rem;
-          line-height: 1.25;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <!-- Topbar -->
-    <header class="topbar">
-      <div class="topbar-inner">
-        <a href="./index.html" class="brand">
-          <div class="brand-mark">
-            <img src="assets/images/xapo-logo.jpg?v=20260328" alt="Xapo">
-          </div>
-          <div class="brand-copy">
-            <strong id="brand-title">Xapo Bank</strong>
-            <span id="brand-subtitle">Regulated banking for Bitcoin holders</span>
-          </div>
-        </a>
-        <nav class="nav">
-          <a href="./index.html">首页</a>
-          <a href="./xapo-bank-guide.html">详细评测</a>
-          <a href="./blog/2026-07-11-xapo-bank-regulated-bitcoin-banking.html">English Guide</a>
-          <a href="./sitemap.html">Sitemap</a>
-        </nav>
-        <div class="language-switcher" id="language-switcher"></div>
-      </div>
-    </header>
-
-    <main class="shell">
-      <!-- Hero Section -->
-      <section class="hero">
-        <div class="hero-main">
-          <div class="hero-content">
-            <div class="reward-badge animate-in" id="reward-badge">Earn up to $500 in Bitcoin</div>
-
-            <h1 id="headline">Bitcoin and everyday banking, in one membership</h1>
-
-            <p class="hero-intro" id="intro">
-              <strong>Built for a specific use case:</strong> hold Bitcoin, access regulated USD banking, convert supported assets, transfer money and spend globally from one membership.
-            </p>
-
-            <!-- Problems Xapo Solves -->
-            <div class="problems-section">
-              <div class="problems-title" id="problems-title">Where Xapo can be useful</div>
-              <div class="problem-list">
-                <div class="problem-item">
-                  <div class="problem-icon">💸</div>
-                  <div class="problem-text">
-                    <strong id="problem-1-title">Regulated Access</strong>
-                    <span id="problem-1-desc">Fiat banking and Bitcoin services operate through separate regulated Gibraltar entities</span>
-                  </div>
-                </div>
-                <div class="problem-item">
-                  <div class="problem-icon">🌍</div>
-                  <div class="problem-text">
-                    <strong id="problem-2-title">Global Spending</strong>
-                    <span id="problem-2-desc">Premium debit card works worldwide with no hidden forex fees</span>
-                  </div>
-                </div>
-                <div class="problem-item">
-                  <div class="problem-icon">🔒</div>
-                  <div class="problem-text">
-                    <strong id="problem-3-title">BTC and Fiat Workflow</strong>
-                    <span id="problem-3-desc">Hold, convert and move supported assets in one documented account workflow</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="cta-section">
-              <a
-                id="primary-link"
-                class="button button-primary"
-                href="https://application.xapo.com/membership-application?ref=UKG-KVD-BU"
-                target="_blank"
-                rel="noreferrer"
-              >
-                🚀 Join Xapo Bank Now
-              </a>
-              <button id="copy-code" class="button button-secondary" type="button">
-                📋 Copy Referral Code: UKG-KVD-BU
-              </button>
-            </div>
-
-            <div class="hero-note" id="hero-note">
-              💡 <strong>Pro tip:</strong> Use my referral code <strong>UKG-KVD-BU</strong> when signing up. You'll get up to $500 in Bitcoin rewards, and I'll get a small bonus too. It's a win-win.
-            </div>
-          </div>
-
-          <!-- Referral Card -->
-          <div class="referral-card-wrapper">
-            <div class="referral-card animate-in">
-              <span class="referral-card-badge" id="card-badge">🎁 Referral Benefits</span>
-              <h2 id="card-title">Get Rewarded Together</h2>
-              <p id="card-copy">
-                Join with my code and we both benefit. You get up to $500 in BTC, I get a referral bonus. Here's everything you need:
-              </p>
-
-              <div class="code-box">
-                <div class="code-box-header">
-                  <span class="code-box-label" id="referral-label">Your Referral Code</span>
-                </div>
-                <div class="code-value">UKG-KVD-BU</div>
-                <button class="copy-btn" id="copy-inline" type="button">📋 Copy Code</button>
-              </div>
-
-              <div class="link-box">
-                <div class="link-box-label" id="link-label">Or use this link:</div>
-                <a href="https://application.xapo.com/membership-application?ref=UKG-KVD-BU" target="_blank" rel="noreferrer">
-                  https://application.xapo.com/membership-application?ref=UKG-KVD-BU
-                </a>
-              </div>
-
-              <div class="copy-feedback" id="copy-feedback"></div>
-            </div>
-
-            <!-- Quick Benefits -->
-            <div class="benefits-card animate-in">
-              <h3 id="benefits-title">What You Get</h3>
-              <div class="benefit-item">
-                <div class="benefit-icon">💰</div>
-                <div class="benefit-text">
-                  <strong id="benefit-1-title">Up to $500 in BTC</strong>
-                  <span id="benefit-1-desc">Subject to activation and current referral terms</span>
-                </div>
-              </div>
-              <div class="benefit-item">
-                <div class="benefit-icon">📈</div>
-                <div class="benefit-text">
-                  <strong id="benefit-2-title">Regulated Bitcoin Services</strong>
-                  <span id="benefit-2-desc">BTC is held separately and is not deposit-insured</span>
-                </div>
-              </div>
-              <div class="benefit-item">
-                <div class="benefit-icon">💵</div>
-                <div class="benefit-text">
-                  <strong id="benefit-3-title">USD Banking Rails</strong>
-                  <span id="benefit-3-desc">Access supported bank and stablecoin transfer routes</span>
-                </div>
-              </div>
-              <div class="benefit-item">
-                <div class="benefit-icon">💳</div>
-                <div class="benefit-text">
-                  <strong id="benefit-4-title">Premium Debit Card</strong>
-                  <span id="benefit-4-desc">Global spending with no Xapo FX fee, subject to terms</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Features Section -->
-      <section class="features-section">
-        <article class="feature-panel">
-          <div class="feature-icon">🏦</div>
-          <h3 id="why-title">Why Xapo Bank?</h3>
-          <p id="why-intro">Not just another digital bank. Xapo combines traditional banking security with crypto innovation.</p>
-          <ul id="why-list">
-            <li>Licensed banking institution</li>
-            <li>Real Bitcoin yield, not speculation</li>
-            <li>Physical and virtual cards</li>
-            <li>24/7 customer support</li>
-          </ul>
-        </article>
-
-        <article class="feature-panel">
-          <div class="feature-icon">🎯</div>
-          <h3 id="how-title">How Referral Works</h3>
-          <p id="how-intro">Simple 3-step process to get your Bitcoin rewards:</p>
-          <ul id="how-list">
-            <li>Click the referral link</li>
-            <li>Complete registration</li>
-            <li>Meet the current activation requirements</li>
-            <li>Meet the current reward conditions</li>
-          </ul>
-        </article>
-
-        <article class="feature-panel">
-          <div class="feature-icon">⚠️</div>
-          <h3 id="note-title">Important Notes</h3>
-          <p id="note-intro">Make sure you understand these before applying:</p>
-          <ul id="note-list">
-            <li>$1000/year membership fee</li>
-            <li>Referral eligibility follows current terms</li>
-            <li>Available in select countries</li>
-            <li>Terms may change</li>
-          </ul>
-        </article>
-      </section>
-
-      <!-- Official Quote -->
-      <section class="quote-section">
-        <blockquote id="official-quote">
-          Xapo combines regulated USD banking and regulated Bitcoin services, while keeping their legal protections distinct.
-        </blockquote>
-      </section>
-
-      <!-- Footer -->
-      <footer class="footer">
-        <p id="disclaimer">
-          <strong>Disclosure:</strong> This is an independent personal referral page, not financial, legal or tax advice. I may receive a reward if you qualify and activate a membership. Check current eligibility, pricing and referral terms directly with Xapo.
-        </p>
-        <p class="footer-links">
-          <a href="./xapo-bank-guide.html">📖 Read Full Review</a>
-          <a href="./blog/2026-07-11-xapo-bank-regulated-bitcoin-banking.html">English Introduction</a>
-          <a href="./index.html">🏠 Back to Home</a>
-          <a href="./sitemap.html">🗺️ Sitemap</a>
-        </p>
-      </footer>
-    </main>
-
-    <script>
-      const referralCode = "UKG-KVD-BU";
-      const referralLink = "https://application.xapo.com/membership-application?ref=UKG-KVD-BU";
-
-      const translations = {
-        en: {
-          label: "English",
-          lang: "en",
-          brandTitle: "Xapo Bank",
-          brandSubtitle: "Regulated banking for Bitcoin holders",
-          rewardBadge: "Earn up to $500 in Bitcoin",
-          headline: "Bitcoin and everyday banking, in one membership",
-          intro: "<strong>Built for a specific use case:</strong> hold Bitcoin, access regulated USD banking, convert supported assets, transfer money and spend globally from one membership.",
-          problemsTitle: "Where Xapo can be useful",
-          problem1Title: "Regulated Access",
-          problem1Desc: "Fiat banking and Bitcoin services operate through separate regulated Gibraltar entities",
-          problem2Title: "Global Spending",
-          problem2Desc: "Premium debit card works worldwide with no hidden forex fees",
-          problem3Title: "BTC and Fiat Workflow",
-          problem3Desc: "Hold, convert and move supported assets in one documented account workflow",
-          primaryLink: "🚀 Join Xapo Bank Now",
-          copyCode: "📋 Copy Referral Code: UKG-KVD-BU",
-          heroNote: "💡 <strong>Pro tip:</strong> Use my referral code <strong>UKG-KVD-BU</strong> when signing up. You'll get up to $500 in Bitcoin rewards, and I'll get a small bonus too. It's a win-win.",
-          cardBadge: "🎁 Referral Benefits",
-          cardTitle: "Get Rewarded Together",
-          cardCopy: "Join with my code and we both benefit. You get up to $500 in BTC, I get a referral bonus. Here's everything you need:",
-          referralLabel: "Your Referral Code",
-          linkLabel: "Or use this link:",
-          copyInline: "📋 Copy Code",
-          copySuccess: "✅ Copied! Paste during registration",
-          copyError: "❌ Copy failed. Please copy manually.",
-          benefitsTitle: "What You Get",
-          benefit1Title: "Up to $500 in BTC",
-          benefit1Desc: "Subject to activation and current referral terms",
-          benefit2Title: "Regulated Bitcoin Services",
-          benefit2Desc: "BTC is held separately and is not deposit-insured",
-          benefit3Title: "USD Banking Rails",
-          benefit3Desc: "Access supported bank and stablecoin transfer routes",
-          benefit4Title: "Premium Debit Card",
-          benefit4Desc: "Global spending with no Xapo FX fee, subject to terms",
-          whyTitle: "Why Xapo Bank?",
-          whyIntro: "Not just another digital bank. Xapo combines traditional banking security with crypto innovation.",
-          whyList: [
-            "Licensed banking institution",
-            "Separate regulated framework for Bitcoin services",
-            "Physical and virtual cards",
-            "24/7 customer support"
-          ],
-          howTitle: "How Referral Works",
-          howIntro: "Check the current promotion before applying:",
-          howList: [
-            "Click the referral link",
-            "Complete registration",
-            "Meet the current activation requirements",
-            "Meet the current activation and reward conditions"
-          ],
-          noteTitle: "Important Notes",
-          noteIntro: "Make sure you understand these before applying:",
-          noteList: [
-            "$1000/year membership fee",
-            "Referral eligibility follows current terms",
-            "Available in select countries",
-            "Terms may change"
-          ],
-          officialQuote: "Xapo combines regulated USD banking and regulated Bitcoin services, while keeping their legal protections distinct.",
-          disclaimer: "<strong>Disclosure:</strong> This is an independent personal referral page, not financial, legal or tax advice. I may receive a reward if you qualify and activate a membership. The membership is currently advertised at $1,000/year. Bitcoin is not covered by the Gibraltar Deposit Guarantee Scheme. Check eligibility, fees, rates and referral terms directly with Xapo before applying."
-        },
-        "zh-CN": {
-          label: "简体中文",
-          lang: "zh-CN",
-          brandTitle: "Xapo Bank",
-          brandSubtitle: "比特币收益数字银行",
-          rewardBadge: "最高可获得 $500 比特币奖励",
-          headline: "付给你比特币的银行",
-          intro: "<strong>适合明确的使用场景：</strong>在一个会员账户中持有比特币、使用受监管的美元银行服务、兑换支持的资产、转账并进行全球消费。",
-          problemsTitle: "我为什么选择 Xapo",
-          problem1Title: "0% 利息困境",
-          problem1Desc: "法币银行与比特币服务分别由直布罗陀受监管实体提供",
-          problem2Title: "全球消费",
-          problem2Desc: "顶级借记卡全球通用，无隐藏外汇费用",
-          problem3Title: "比特币敞口",
-          problem3Desc: "无需复杂交易所操作，轻松获得比特币收益",
-          primaryLink: "🚀 立即加入 Xapo Bank",
-          copyCode: "📋 复制邀请码：UKG-KVD-BU",
-          heroNote: "💡 <strong>提示：</strong>注册时使用我的邀请码 <strong>UKG-KVD-BU</strong>，你最高可获得 $500 比特币奖励，我也会获得推荐奖励。双赢。",
-          cardBadge: "🎁 邀请奖励",
-          cardTitle: "一起获得奖励",
-          cardCopy: "使用我的邀请码注册，双方都能获益。你最高得 $500 比特币，我获得推荐奖励。以下是所需信息：",
-          referralLabel: "你的邀请码",
-          linkLabel: "或使用此链接：",
-          copyInline: "📋 复制邀请码",
-          copySuccess: "✅ 已复制！注册时粘贴即可",
-          copyError: "❌ 复制失败，请手动复制",
-          benefitsTitle: "你将获得",
-          whyTitle: "为什么选择 Xapo Bank？",
-          whyIntro: "不只是另一家数字银行。Xapo 将传统银行安全性与加密创新相结合。",
-          whyList: [
-            "持牌银行机构",
-            "真实比特币收益，非投机",
-            "实体卡和虚拟卡",
-            "24/7 客户支持"
-          ],
-          howTitle: "邀请如何运作",
-          howIntro: "简单三步获得比特币奖励：",
-          howList: [
-            "点击邀请链接",
-            "完成注册",
-            "满足当前活动的激活要求",
-            "满足当前奖励条件"
-          ],
-          noteTitle: "重要提示",
-          noteIntro: "申请前请确保了解以下信息：",
-          noteList: [
-            "年费 $1000",
-            "奖励资格以当前条款为准",
-            "仅限部分国家",
-            "条款可能变更"
-          ],
-          officialQuote: "Xapo 将受监管的美元银行服务与受监管的比特币服务结合，同时明确区分两者的法律保障。",
-          disclaimer: "<strong>免责声明：</strong>本页面为独立的个人推荐页面，不构成金融、法律或税务建议。如你符合资格并成功激活会员，我可能获得奖励。比特币不受直布罗陀存款保障计划保护。申请前请向 Xapo 核对当前资格、费用和活动条款。"
-        },
-        "zh-TW": {
-          label: "繁體中文",
-          lang: "zh-TW",
-          brandTitle: "Xapo Bank",
-          brandSubtitle: "比特幣收益數位銀行",
-          rewardBadge: "最高可獲得 $500 比特幣獎勵",
-          headline: "付給你比特幣的銀行",
-          intro: "<strong>適合明確的使用場景：</strong>在一個會員帳戶中持有比特幣、使用受監管的美元銀行服務、兌換支援資產、轉帳並進行全球消費。",
-          problemsTitle: "我為什麼選擇 Xapo",
-          problem1Title: "0% 利息困境",
-          problem1Desc: "法幣銀行與比特幣服務分別由直布羅陀受監管實體提供",
-          problem2Title: "全球消費",
-          problem2Desc: "頂級借記卡全球通用，無隱藏外匯費用",
-          problem3Title: "比特幣敞口",
-          problem3Desc: "無需複雜交易所操作，輕鬆獲得比特幣收益",
-          primaryLink: "🚀 立即加入 Xapo Bank",
-          copyCode: "📋 複製邀請碼：UKG-KVD-BU",
-          heroNote: "💡 <strong>提示：</strong>註冊時使用我的邀請碼 <strong>UKG-KVD-BU</strong>，你最高可獲得 $500 比特幣獎勵，我也會獲得推薦獎勵。雙贏。",
-          cardBadge: "🎁 邀請獎勵",
-          cardTitle: "一起獲得獎勵",
-          cardCopy: "使用我的邀請碼註冊，雙方都能獲益。你最高得 $500 比特幣，我獲得推薦獎勵。以下是所需資訊：",
-          referralLabel: "你的邀請碼",
-          linkLabel: "或使用此連結：",
-          copyInline: "📋 複製邀請碼",
-          copySuccess: "✅ 已複製！註冊時貼上即可",
-          copyError: "❌ 複製失敗，請手動複製",
-          benefitsTitle: "你將獲得",
-          whyTitle: "為什麼選擇 Xapo Bank？",
-          whyIntro: "不只是另一家數位銀行。Xapo 將傳統銀行安全性與加密創新相結合。",
-          whyList: [
-            "持牌銀行機構",
-            "真實比特幣收益，非投機",
-            "實體卡和虛擬卡",
-            "24/7 客戶支援"
-          ],
-          howTitle: "邀請如何運作",
-          howIntro: "簡單三步獲得比特幣獎勵：",
-          howList: [
-            "點擊邀請連結",
-            "完成註冊",
-            "符合目前活動的啟用要求",
-            "符合目前獎勵條件"
-          ],
-          noteTitle: "重要提示",
-          noteIntro: "申請前請確保了解以下資訊：",
-          noteList: [
-            "年費 $1000",
-            "獎勵資格以目前條款為準",
-            "僅限部分國家",
-            "條款可能變更"
-          ],
-          officialQuote: "Xapo 將受監管的美元銀行服務與受監管的比特幣服務結合，同時明確區分兩者的法律保障。",
-          disclaimer: "<strong>免責聲明：</strong>本頁面為獨立的個人推薦頁面，不構成金融、法律或稅務建議。如你符合資格並成功啟用會員，我可能獲得獎勵。比特幣不受直布羅陀存款保障計畫保護。申請前請向 Xapo 核對目前資格、費用和活動條款。"
-        },
-        ko: {
-          label: "한국어",
-          lang: "ko",
-          brandTitle: "Xapo Bank",
-          brandSubtitle: "비트코인 리워드 프리미엄 뱅킹",
-          rewardBadge: "최대 $500 비트코인 리워드",
-          headline: "비트코인을 지급하는 은행",
-          intro: "<strong>명확한 사용 사례를 위한 서비스:</strong> 하나의 멤버십에서 비트코인 보관, 규제된 USD 뱅킹, 지원 자산 전환, 송금과 글로벌 결제를 이용합니다.",
-          problemsTitle: "왜 Xapo를 선택했나",
-          problem1Title: "0% 이자 문제",
-          problem1Desc: "법정화폐와 비트코인 서비스는 지브롤터의 별도 규제 법인이 제공합니다",
-          problem2Title: "글로벌 결제",
-          problem2Desc: "프리미엄 직불카드가 전 세계에서 작동, 숨겨진 외환 수수료 없음",
-          problem3Title: "비트코인 노출",
-          problem3Desc: "복잡한 거래소 없이 비트코인 수익 획득",
-          primaryLink: "🚀 Xapo Bank 가입하기",
-          copyCode: "📋 추천 코드 복사: UKG-KVD-BU",
-          heroNote: "💡 <strong>팁:</strong> 가입 시 내 추천 코드 <strong>UKG-KVD-BU</strong>를 사용하세요. 최대 $500 비트코인 리워드를 받고, 나도 소정의 보너스를 받습니다. 윈윈입니다.",
-          cardBadge: "🎁 추천 혜택",
-          cardTitle: "함께 리워드 받기",
-          cardCopy: "내 코드로 가입하면 우리 모두 혜택을 받습니다. 당신은 최대 $500 BTC를, 나는 추천 보너스를 받습니다. 필요한 모든 정보:",
-          referralLabel: "당신의 추천 코드",
-          linkLabel: "또는 이 링크 사용:",
-          copyInline: "📋 코드 복사",
-          copySuccess: "✅ 복사됨! 등록 시 붙여넣기",
-          copyError: "❌ 복사 실패. 수동으로 복사해 주세요.",
-          benefitsTitle: "받게 되는 것",
-          whyTitle: "왜 Xapo Bank인가?",
-          whyIntro: "그냥 또 다른 디지털 은행이 아닙니다. Xapo는 전통 은행의 안전성과 암호화폐 혁신을 결합합니다.",
-          whyList: [
-            "라이선스 보유 은행 기관",
-            "투기가 아닌 실제 비트코인 수익",
-            "실물카드와 가상카드",
-            "24/7 고객 지원"
-          ],
-          howTitle: "추천 작동 방식",
-          howIntro: "비트코인 리워드를 받는 간단한 3단계:",
-          howList: [
-            "추천 링크 클릭",
-            "등록 완료",
-            "현재 프로모션의 활성화 요건 충족",
-            "현재 리워드 조건 충족"
-          ],
-          noteTitle: "중요 사항",
-          noteIntro: "신청 전 반드시 이해해야 할 사항:",
-          noteList: [
-            "연회비 $1000",
-            "리워드 자격은 현재 약관에 따름",
-            "일부 국가에서만 이용 가능",
-            "약관은 변경될 수 있음"
-          ],
-          officialQuote: "Xapo는 규제된 USD 뱅킹과 비트코인 서비스를 결합하면서 각각의 법적 보호를 구분합니다.",
-          disclaimer: "<strong>고지:</strong> 이 페이지는 독립적인 개인 추천 페이지이며 금융, 법률 또는 세무 자문이 아닙니다. 자격을 충족하고 멤버십을 활성화하면 제가 리워드를 받을 수 있습니다. 비트코인은 예금자 보호 대상이 아닙니다. 신청 전 Xapo에서 현재 자격, 수수료 및 추천 조건을 확인하세요."
-        },
-        ja: {
-          label: "日本語",
-          lang: "ja",
-          brandTitle: "Xapo Bank",
-          brandSubtitle: "ビットコイン報酬付きプレミアムバンキング",
-          rewardBadge: "最大 $500 のビットコイン報酬",
-          headline: "ビットコインを支払う銀行",
-          intro: "<strong>明確な利用目的のためのサービス：</strong>ひとつのメンバーシップで、ビットコインの保有、規制された USD 銀行サービス、対応資産の交換、送金、海外決済を利用できます。",
-          problemsTitle: "なぜ Xapo を選んだか",
-          problem1Title: "0% 金利の問題",
-          problem1Desc: "法定通貨とビットコインのサービスは、ジブラルタルの別々の規制法人が提供します",
-          problem2Title: "グローバル決済",
-          problem2Desc: "プレミアムデビットカードが世界中で動作、隠れた為替手数料なし",
-          problem3Title: "ビットコインへのエクスポージャー",
-          problem3Desc: "複雑な取引所なしでビットコインの利回りを獲得",
-          primaryLink: "🚀 Xapo Bank に登録",
-          copyCode: "📋 紹介コードをコピー: UKG-KVD-BU",
-          heroNote: "💡 <strong>ヒント:</strong> 登録時に私の紹介コード <strong>UKG-KVD-BU</strong> を使用してください。最大 $500 のビットコイン報酬を受け取り、私も少額のボーナスを受け取ります。ウィンウィンです.",
-          cardBadge: "🎁 紹介特典",
-          cardTitle: "一緒に報酬を獲得",
-          cardCopy: "私のコードで登録すると、双方にメリットがあります。あなたは最大 $500 の BTC を、私は紹介ボーナスを受け取ります。必要な情報はこちら:",
-          referralLabel: "あなたの紹介コード",
-          linkLabel: "またはこのリンクを使用:",
-          copyInline: "📋 コードをコピー",
-          copySuccess: "✅ コピーしました！登録時に貼り付けてください",
-          copyError: "❌ コピーに失敗しました。手動でコピーしてください.",
-          benefitsTitle: "受け取れるもの",
-          whyTitle: "なぜ Xapo Bank か?",
-          whyIntro: "ただのデジタル銀行ではありません。Xapo は従来の銀行の安全性と暗号資産の革新を組み合わせています.",
-          whyList: [
-            "ライセンスを持つ銀行機関",
-            "投機ではない実際のビットコイン利回り",
-            "実物カードとバーチャルカード",
-            "24/7 カスタマーサポート"
-          ],
-          howTitle: "紹介の仕組み",
-          howIntro: "ビットコイン報酬を獲得する簡単な 3 ステップ:",
-          howList: [
-            "紹介リンクをクリック",
-            "登録を完了",
-            "現在のキャンペーンの有効化条件を満たす",
-            "現在の報酬条件を満たす"
-          ],
-          noteTitle: "重要事項",
-          noteIntro: "申請前に必ず理解しておくべき事項:",
-          noteList: [
-            "年会費 $1000",
-            "報酬資格は現在の規約に従います",
-            "一部の国でのみ利用可能",
-            "利用規約は変更される可能性あり"
-          ],
-          officialQuote: "Xapo は規制された USD 銀行サービスとビットコインサービスを組み合わせつつ、それぞれの法的保護を明確に区別しています。",
-          disclaimer: "<strong>開示事項:</strong> このページは独立した個人紹介ページであり、金融・法律・税務上の助言ではありません。資格を満たしてメンバーシップを有効化した場合、私が報酬を受け取ることがあります。ビットコインは預金保護の対象ではありません。申請前に現在の資格、料金、紹介条件を Xapo で確認してください。"
-        },
-        es: {
-          label: "Español",
-          lang: "es",
-          brandTitle: "Xapo Bank",
-          brandSubtitle: "Banca regulada para titulares de Bitcoin",
-          rewardBadge: "Gana hasta $500 en Bitcoin",
-          headline: "Bitcoin y banca cotidiana en una sola membresía",
-          intro: "<strong>Creado para una necesidad concreta:</strong> mantener Bitcoin, acceder a banca regulada en USD, convertir activos compatibles, transferir dinero y gastar globalmente desde una sola membresía.",
-          problemsTitle: "Cuándo puede ser útil Xapo",
-          problem1Title: "Acceso regulado",
-          problem1Desc: "La banca fiduciaria y los servicios Bitcoin operan mediante entidades reguladas separadas en Gibraltar",
-          problem2Title: "Gasto Global",
-          problem2Desc: "Tarjeta de débito premium funciona mundialmente sin comisiones ocultas",
-          problem3Title: "Flujo entre BTC y dinero fiduciario",
-          problem3Desc: "Mantén, convierte y mueve activos compatibles dentro de un flujo de cuenta documentado",
-          primaryLink: "🚀 Únete a Xapo Bank Ahora",
-          copyCode: "📋 Copiar Código: UKG-KVD-BU",
-          heroNote: "💡 <strong>Consejo:</strong> Usa mi código <strong>UKG-KVD-BU</strong> al registrarte. Obtendrás hasta $500 en recompensas Bitcoin, y yo también recibiré un pequeño bono. Ganamos ambos.",
-          cardBadge: "🎁 Beneficios Referido",
-          cardTitle: "Se Recompensados Juntos",
-          cardCopy: "Únete con mi código y ambos nos beneficiamos. Tú obtienes hasta $500 en BTC, yo recibo un bono. Aquí está todo lo que necesitas:",
-          referralLabel: "Tu Código de Referido",
-          linkLabel: "O usa este enlace:",
-          copyInline: "📋 Copiar Código",
-          copySuccess: "✅ ¡Copiado! Pégalo durante el registro",
-          copyError: "❌ Error al copiar. Por favor copia manualmente.",
-          benefitsTitle: "Lo Que Obtienes",
-          benefit1Title: "Hasta $500 en BTC",
-          benefit1Desc: "Sujeto a activación y a las condiciones vigentes",
-          benefit2Title: "Servicios Bitcoin regulados",
-          benefit2Desc: "BTC se mantiene separado y no está cubierto por seguro de depósitos",
-          benefit3Title: "Vías bancarias en USD",
-          benefit3Desc: "Acceso a transferencias bancarias y stablecoins compatibles",
-          benefit4Title: "Tarjeta de débito premium",
-          benefit4Desc: "Gasto global sin comisión FX de Xapo, sujeto a condiciones",
-          whyTitle: "¿Por Qué Xapo Bank?",
-          whyIntro: "No es solo otro banco digital. Xapo combina la seguridad bancaria tradicional con innovación cripto.",
-          whyList: [
-            "Institución bancaria licenciada",
-            "Marco regulado separado para servicios Bitcoin",
-            "Tarjetas físicas y virtuales",
-            "Soporte al cliente 24/7"
-          ],
-          howTitle: "Cómo Funciona el Referido",
-          howIntro: "Comprueba la promoción vigente antes de solicitar:",
-          howList: [
-            "Haz clic en el enlace",
-            "Completa el registro",
-            "Cumple los requisitos de activación vigentes",
-            "Cumple las condiciones vigentes de activación y recompensa"
-          ],
-          noteTitle: "Notas Importantes",
-          noteIntro: "Asegúrate de entender esto antes de aplicar:",
-          noteList: [
-            "Cuota anual de $1000",
-            "La elegibilidad depende de las condiciones vigentes",
-            "Disponible en países selectos",
-            "Términos pueden cambiar"
-          ],
-          officialQuote: "Xapo combina banca regulada en USD y servicios Bitcoin regulados, manteniendo distintas sus protecciones legales.",
-          disclaimer: "<strong>Aviso:</strong> Esta es una página personal e independiente de referido, no asesoramiento financiero, legal o fiscal. Puedo recibir una recompensa si cumples los requisitos y activas la membresía. La membresía se anuncia actualmente a $1.000/año. Bitcoin no está cubierto por el sistema de garantía de depósitos de Gibraltar. Comprueba directamente con Xapo la elegibilidad, tarifas y condiciones vigentes."
-        },
-        fr: {
-          label: "Français",
-          lang: "fr",
-          brandTitle: "Xapo Bank",
-          brandSubtitle: "Services bancaires réglementés pour détenteurs de Bitcoin",
-          rewardBadge: "Gagnez jusqu'à $500 en Bitcoin",
-          headline: "Bitcoin et services bancaires quotidiens réunis",
-          intro: "<strong>Conçu pour un besoin précis :</strong> conserver des bitcoins, accéder à des services bancaires réglementés en USD, convertir des actifs pris en charge, transférer de l'argent et payer à l'international avec une seule adhésion.",
-          problemsTitle: "Quand Xapo peut être utile",
-          problem1Title: "Accès réglementé",
-          problem1Desc: "Les services fiduciaires et Bitcoin sont fournis par deux entités distinctes réglementées à Gibraltar",
-          problem2Title: "Dépenses Mondiales",
-          problem2Desc: "Carte de débit premium fonctionne dans le monde entier sans frais de change cachés",
-          problem3Title: "Parcours BTC et monnaie fiduciaire",
-          problem3Desc: "Conservez, convertissez et transférez les actifs pris en charge dans un parcours documenté",
-          primaryLink: "🚀 Rejoignez Xapo Bank",
-          copyCode: "📋 Copier le Code: UKG-KVD-BU",
-          heroNote: "💡 <strong>Conseil:</strong> Utilisez mon code <strong>UKG-KVD-BU</strong> lors de l'inscription. Vous obtiendrez jusqu'à $500 en récompenses Bitcoin, et je recevrai aussi un petit bonus. Gagnant-gagnant.",
-          cardBadge: "🎁 Avantages Parrainage",
-          cardTitle: "Soyez Récompensés Ensemble",
-          cardCopy: "Rejoignez avec mon code et nous en bénéficions tous les deux. Vous obtenez jusqu'à $500 en BTC, je reçois un bonus. Voici tout ce dont vous avez besoin:",
-          referralLabel: "Votre Code de Parrainage",
-          linkLabel: "Ou utilisez ce lien:",
-          copyInline: "📋 Copier le Code",
-          copySuccess: "✅ Copié ! Collez pendant l'inscription",
-          copyError: "❌ Échec de la copie. Veuillez copier manuellement.",
-          benefitsTitle: "Ce Que Vous Obtenez",
-          benefit1Title: "Jusqu'à 500 $ en BTC",
-          benefit1Desc: "Sous réserve d'activation et des conditions en vigueur",
-          benefit2Title: "Services Bitcoin réglementés",
-          benefit2Desc: "Les BTC sont séparés et ne bénéficient pas de la garantie des dépôts",
-          benefit3Title: "Réseaux bancaires en USD",
-          benefit3Desc: "Accès aux virements bancaires et stablecoins pris en charge",
-          benefit4Title: "Carte de débit premium",
-          benefit4Desc: "Paiements internationaux sans frais de change Xapo, sous conditions",
-          whyTitle: "Pourquoi Xapo Bank?",
-          whyIntro: "Pas juste une autre banque digitale. Xapo combine la sécurité bancaire traditionnelle avec l'innovation crypto.",
-          whyList: [
-            "Institution bancaire agréée",
-            "Cadre réglementé distinct pour les services Bitcoin",
-            "Cartes physiques et virtuelles",
-            "Support client 24/7"
-          ],
-          howTitle: "Comment Fonctionne le Parrainage",
-          howIntro: "Vérifiez la promotion en vigueur avant votre demande :",
-          howList: [
-            "Cliquez sur le lien de parrainage",
-            "Complétez l'inscription",
-            "Respectez les conditions d'activation en vigueur",
-            "Respectez les conditions d'activation et de récompense en vigueur"
-          ],
-          noteTitle: "Notes Importantes",
-          noteIntro: "Assurez-vous de comprendre ceci avant de postuler:",
-          noteList: [
-            "Frais annuels de $1000",
-            "L'éligibilité dépend des conditions en vigueur",
-            "Disponible dans certains pays",
-            "Les conditions peuvent changer"
-          ],
-          officialQuote: "Xapo réunit des services bancaires réglementés en USD et des services Bitcoin réglementés, tout en maintenant leurs protections juridiques distinctes.",
-          disclaimer: "<strong>Avertissement :</strong> Cette page de parrainage est personnelle et indépendante ; elle ne constitue pas un conseil financier, juridique ou fiscal. Je peux recevoir une récompense si vous êtes éligible et activez votre adhésion. L'adhésion est actuellement annoncée à 1 000 $ par an. Le Bitcoin n'est pas couvert par le système de garantie des dépôts de Gibraltar. Vérifiez directement auprès de Xapo l'éligibilité, les frais et les conditions en vigueur."
-        },
-        ar: {
-          label: "العربية", lang: "ar", dir: "rtl", brandTitle: "Xapo Bank",
-          brandSubtitle: "خدمات مصرفية منظمة لحاملي البيتكوين",
-          rewardBadge: "احصل على مكافأة تصل إلى 500 دولار بالبيتكوين",
-          headline: "البيتكوين والخدمات المصرفية اليومية في عضوية واحدة",
-          intro: "<strong>مصمم لحالة استخدام واضحة:</strong> الاحتفاظ بالبيتكوين، والوصول إلى حساب مصرفي منظم بالدولار، وتحويل الأصول المدعومة، وإرسال الأموال والإنفاق عالمياً من خلال عضوية واحدة.",
-          problemsTitle: "متى يمكن أن يكون Xapo مفيداً؟",
-          problem1Title: "وصول ضمن إطار منظم",
-          problem1Desc: "تعمل الخدمات المصرفية وخدمات البيتكوين من خلال كيانين منفصلين ومنظمين في جبل طارق",
-          problem2Title: "الإنفاق العالمي",
-          problem2Desc: "بطاقة خصم مميزة للإنفاق الدولي من دون رسوم صرف أجنبي يضيفها Xapo، وفقاً للشروط",
-          problem3Title: "مسار بين البيتكوين والعملات التقليدية",
-          problem3Desc: "الاحتفاظ بالأصول المدعومة وتحويلها ونقلها ضمن حساب موثق واحد",
-          primaryLink: "انضم إلى Xapo Bank", copyCode: "نسخ رمز الإحالة: UKG-KVD-BU",
-          heroNote: "<strong>إفصاح:</strong> استخدم رمز الإحالة <strong>UKG-KVD-BU</strong> عند التسجيل. قد نحصل كلانا على مكافأة بيتكوين إذا استوفيت شروط العرض الحالي وأكملت التفعيل.",
-          cardBadge: "مزايا الإحالة", cardTitle: "تفاصيل الإحالة",
-          cardCopy: "تحقق من الأهلية وشروط التفعيل الحالية مباشرة لدى Xapo قبل التقديم.",
-          referralLabel: "رمز الإحالة", linkLabel: "أو استخدم هذا الرابط:", copyInline: "نسخ الرمز",
-          copySuccess: "تم النسخ. الصقه أثناء التسجيل", copyError: "تعذر النسخ. يرجى نسخه يدوياً.",
-          benefitsTitle: "ما الذي تتضمنه العضوية؟",
-          benefit1Title: "حتى 500 دولار بالبيتكوين", benefit1Desc: "وفقاً لشروط التفعيل والإحالة الحالية",
-          benefit2Title: "خدمات بيتكوين منظمة", benefit2Desc: "يُفصل البيتكوين قانونياً ولا يشمله تأمين الودائع",
-          benefit3Title: "قنوات مصرفية بالدولار", benefit3Desc: "الوصول إلى التحويلات المصرفية والعملات المستقرة المدعومة",
-          benefit4Title: "بطاقة خصم مميزة", benefit4Desc: "إنفاق عالمي من دون رسوم صرف من Xapo، وفقاً للشروط",
-          whyTitle: "لماذا Xapo Bank؟",
-          whyIntro: "يجمع بين الخدمات المصرفية المنظمة وخدمات البيتكوين ضمن إطارين قانونيين منفصلين.",
-          whyList: ["مؤسسة مصرفية مرخصة في جبل طارق", "إطار منظم منفصل لخدمات البيتكوين", "بطاقات فعلية وافتراضية", "قنوات تحويل دولية مدعومة"],
-          howTitle: "كيف تعمل الإحالة؟", howIntro: "راجع العرض الحالي قبل التقديم:",
-          howList: ["افتح رابط الإحالة", "أكمل التحقق والتسجيل", "حافظ على الرصيد المطلوب في العرض الحالي", "استوفِ شروط التفعيل والمكافأة الحالية"],
-          noteTitle: "ملاحظات مهمة", noteIntro: "تأكد من فهم ما يلي قبل التقديم:",
-          noteList: ["تُعرض العضوية حالياً بسعر 1,000 دولار سنوياً", "تخضع المكافآت للأهلية والشروط الحالية", "الخدمة متاحة في دول محددة فقط", "البيتكوين غير مشمول بنظام ضمان الودائع"],
-          officialQuote: "يجمع Xapo بين الخدمات المصرفية المنظمة بالدولار وخدمات البيتكوين المنظمة، مع إبقاء الحماية القانونية لكل منهما منفصلة.",
-          disclaimer: "<strong>تنبيه:</strong> هذه صفحة إحالة شخصية ومستقلة وليست نصيحة مالية أو قانونية أو ضريبية. قد أتلقى مكافأة إذا كنت مؤهلاً وقمت بتفعيل العضوية. تحقق مباشرة لدى Xapo من الأهلية والرسوم والأسعار وشروط الإحالة الحالية."
-        }
-      };
-
-      const languageOrder = ["en", "ar", "fr", "es", "zh-CN", "zh-TW", "ko", "ja"];
-
-      const elements = {
-        brandTitle: document.getElementById("brand-title"),
-        brandSubtitle: document.getElementById("brand-subtitle"),
-        rewardBadge: document.getElementById("reward-badge"),
-        headline: document.getElementById("headline"),
-        intro: document.getElementById("intro"),
-        problemsTitle: document.getElementById("problems-title"),
-        problem1Title: document.getElementById("problem-1-title"),
-        problem1Desc: document.getElementById("problem-1-desc"),
-        problem2Title: document.getElementById("problem-2-title"),
-        problem2Desc: document.getElementById("problem-2-desc"),
-        problem3Title: document.getElementById("problem-3-title"),
-        problem3Desc: document.getElementById("problem-3-desc"),
-        primaryLink: document.getElementById("primary-link"),
-        copyCode: document.getElementById("copy-code"),
-        heroNote: document.getElementById("hero-note"),
-        cardBadge: document.getElementById("card-badge"),
-        cardTitle: document.getElementById("card-title"),
-        cardCopy: document.getElementById("card-copy"),
-        referralLabel: document.getElementById("referral-label"),
-        linkLabel: document.getElementById("link-label"),
-        copyInline: document.getElementById("copy-inline"),
-        copyFeedback: document.getElementById("copy-feedback"),
-        benefitsTitle: document.getElementById("benefits-title"),
-        benefit1Title: document.getElementById("benefit-1-title"),
-        benefit1Desc: document.getElementById("benefit-1-desc"),
-        benefit2Title: document.getElementById("benefit-2-title"),
-        benefit2Desc: document.getElementById("benefit-2-desc"),
-        benefit3Title: document.getElementById("benefit-3-title"),
-        benefit3Desc: document.getElementById("benefit-3-desc"),
-        benefit4Title: document.getElementById("benefit-4-title"),
-        benefit4Desc: document.getElementById("benefit-4-desc"),
-        whyTitle: document.getElementById("why-title"),
-        whyIntro: document.getElementById("why-intro"),
-        whyList: document.getElementById("why-list"),
-        howTitle: document.getElementById("how-title"),
-        howIntro: document.getElementById("how-intro"),
-        howList: document.getElementById("how-list"),
-        noteTitle: document.getElementById("note-title"),
-        noteIntro: document.getElementById("note-intro"),
-        noteList: document.getElementById("note-list"),
-        officialQuote: document.getElementById("official-quote"),
-        disclaimer: document.getElementById("disclaimer")
-      };
-
-      function renderList(target, items) {
-        target.innerHTML = "";
-        items.forEach((item) => {
-          const li = document.createElement("li");
-          li.textContent = item;
-          target.appendChild(li);
-        });
-      }
-
-      function detectLanguage() {
-        // 优先检查 URL 参数
-        const urlParams = new URLSearchParams(window.location.search);
-        const urlLang = urlParams.get('lang');
-        if (urlLang && translations[urlLang]) return urlLang;
-        
-        // 检查 localStorage 中保存的语言
-        const savedLang = localStorage.getItem("xapo-language");
-        if (savedLang && translations[savedLang]) return savedLang;
-        
-        // 检查浏览器语言
-        const candidates = [navigator.language, ...(navigator.languages || [])].filter(Boolean);
-        for (const candidate of candidates) {
-          const value = candidate.toLowerCase();
-          if (value.startsWith("zh-tw") || value.startsWith("zh-hk") || value.startsWith("zh-mo")) return "zh-TW";
-          if (value.startsWith("zh")) return "zh-CN";
-          if (value.startsWith("ko")) return "ko";
-          if (value.startsWith("ja")) return "ja";
-          if (value.startsWith("es")) return "es";
-          if (value.startsWith("fr")) return "fr";
-          if (value.startsWith("ar")) return "ar";
-          if (value.startsWith("en")) return "en";
-        }
-        
-        // English is the primary version when the browser has no supported locale.
-        return "en";
-      }
-
-      function setLanguage(language) {
-        const key = translations[language] ? language : "en";
-        const t = translations[key];
-
-        document.documentElement.lang = t.lang;
-        document.documentElement.dir = t.dir || "ltr";
-        document.title = `${t.brandTitle} - ${t.headline} | Ziyu.co`;
-
-        elements.brandTitle.textContent = t.brandTitle;
-        elements.brandSubtitle.textContent = t.brandSubtitle;
-        elements.rewardBadge.textContent = t.rewardBadge;
-        elements.headline.textContent = t.headline;
-        elements.intro.innerHTML = t.intro;
-        elements.problemsTitle.textContent = t.problemsTitle;
-        elements.problem1Title.textContent = t.problem1Title;
-        elements.problem1Desc.textContent = t.problem1Desc;
-        elements.problem2Title.textContent = t.problem2Title;
-        elements.problem2Desc.textContent = t.problem2Desc;
-        elements.problem3Title.textContent = t.problem3Title;
-        elements.problem3Desc.textContent = t.problem3Desc;
-        elements.primaryLink.textContent = t.primaryLink;
-        elements.copyCode.textContent = t.copyCode;
-        elements.heroNote.innerHTML = t.heroNote;
-        elements.cardBadge.textContent = t.cardBadge;
-        elements.cardTitle.textContent = t.cardTitle;
-        elements.cardCopy.textContent = t.cardCopy;
-        elements.referralLabel.textContent = t.referralLabel;
-        elements.linkLabel.textContent = t.linkLabel;
-        elements.copyInline.textContent = t.copyInline;
-        elements.benefitsTitle.textContent = t.benefitsTitle;
-        elements.benefit1Title.textContent = t.benefit1Title || translations.en.benefit1Title;
-        elements.benefit1Desc.textContent = t.benefit1Desc || translations.en.benefit1Desc;
-        elements.benefit2Title.textContent = t.benefit2Title || translations.en.benefit2Title;
-        elements.benefit2Desc.textContent = t.benefit2Desc || translations.en.benefit2Desc;
-        elements.benefit3Title.textContent = t.benefit3Title || translations.en.benefit3Title;
-        elements.benefit3Desc.textContent = t.benefit3Desc || translations.en.benefit3Desc;
-        elements.benefit4Title.textContent = t.benefit4Title || translations.en.benefit4Title;
-        elements.benefit4Desc.textContent = t.benefit4Desc || translations.en.benefit4Desc;
-        elements.whyTitle.textContent = t.whyTitle;
-        elements.whyIntro.textContent = t.whyIntro;
-        elements.howTitle.textContent = t.howTitle;
-        elements.howIntro.textContent = t.howIntro;
-        elements.noteTitle.textContent = t.noteTitle;
-        elements.noteIntro.textContent = t.noteIntro;
-        elements.officialQuote.textContent = t.officialQuote;
-        elements.disclaimer.innerHTML = t.disclaimer;
-        elements.copyFeedback.textContent = "";
-
-        renderList(elements.whyList, t.whyList);
-        renderList(elements.howList, t.howList);
-        renderList(elements.noteList, t.noteList);
-
-        document.querySelectorAll("[data-lang]").forEach((button) => {
-          button.setAttribute("aria-pressed", String(button.dataset.lang === key));
-        });
-
-        localStorage.setItem("xapo-language", key);
-      }
-
-      async function copyReferralCode() {
-        const current = translations[localStorage.getItem("xapo-language")] || translations.en;
-        try {
-          await navigator.clipboard.writeText(referralCode);
-          elements.copyFeedback.textContent = current.copySuccess;
-          setTimeout(() => { elements.copyFeedback.textContent = ""; }, 3000);
-        } catch (error) {
-          elements.copyFeedback.textContent = current.copyError;
-        }
-      }
-
-      function initLanguageButtons() {
-        const container = document.getElementById("language-switcher");
-        
-        // 创建下拉选择器
-        const select = document.createElement("select");
-        select.setAttribute("aria-label", "Language");
-        select.style.cssText = "border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 0.8rem; cursor: pointer;";
-        
-        languageOrder.forEach((language) => {
-          const option = document.createElement("option");
-          option.value = language;
-          option.textContent = translations[language].label;
-          select.appendChild(option);
-        });
-        
-        select.addEventListener("change", (e) => {
-          setLanguage(e.target.value);
-        });
-        
-        container.appendChild(select);
-        
-        // 设置当前语言
-        select.value = detectLanguage();
-      }
-
-      initLanguageButtons();
-      setLanguage(detectLanguage());
-
-      document.getElementById("copy-code").addEventListener("click", copyReferralCode);
-      document.getElementById("copy-inline").addEventListener("click", copyReferralCode);
-  </script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Independent multilingual guide to Xapo Bank: USD and supported stablecoin deposits, Bitcoin conversion, debit cards, ATM withdrawals, interest and eligibility.">
+<title>Xapo Bank: USD, Bitcoin and debit card | Ziyu</title>
+<style>
+:root{color-scheme:light;--ink:#132a27;--muted:#475b56;--paper:#f5f3ee;--card:#fffdf8;--dark:#14362f;--mint:#dfeade;--border:#d5ddd3;--accent:#215d46;--warm:#f5e8d3}
+*{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.64 system-ui,-apple-system,"PingFang SC","Microsoft Yahei",sans-serif} button,input,select{font:inherit}
+.wrap{max-width:1040px;margin:auto;padding-inline:24px} .top{border-bottom:1px solid var(--border)} .top .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:12px;gap:12px}
+.brand{font:700 29px Georgia,serif;text-decoration:none;color:var(--ink)} a{color:var(--accent);text-underline-offset:.16em} :focus-visible{outline:3px solid #4478a1;outline-offset:3px}
+.locale{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.83rem} select{padding:6px 10px;min-height:40px;border:1px solid #a8b9ae;border-radius:8px;background:var(--card);color:var(--ink)}
+h1,h2,h3,p{margin:0} article{padding-block:36px 30px} .hero{display:grid;grid-template-columns:1.45fr 1fr;align-items:center;gap:42px;margin-bottom:36px} .kicker,.stamp{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:750;color:var(--accent)}
+h1{font-size:clamp(2.05rem,5.5vw,3.7rem);line-height:1.09;letter-spacing:-.045em;margin:10px 0 14px;text-wrap:balance} :lang(zh-CN) h1,:lang(zh-TW) h1,:lang(ja) h1,:lang(ar) h1{letter-spacing:0}
+.intro{color:var(--muted);font-size:1.02rem;max-width:57ch}.fee{margin-top:12px;font-weight:720;font-size:.89rem}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.button{display:inline-flex;align-items:center;min-height:45px;padding:9px 14px;border-radius:9px;border:1px solid var(--accent);font-weight:700;text-decoration:none;font-size:.88rem}.primary{color:white;background:var(--accent)}.secondary{color:var(--accent)}
+.diagram{color:#f7fff8;background:var(--dark);border-radius:22px;padding:23px;position:relative;min-width:0;overflow:hidden;box-shadow:0 14px 36px #183b3128}.diagram>p,.diagram>span:not(.dot){font-size:.8rem;color:#d5e8d8}.diagram strong{font:700 clamp(1.85rem,5vw,3.2rem)/1.2 Georgia,serif;display:block;white-space:nowrap;margin-top:7px}.diagram-line{height:1px;background:#577869;margin:13px 0}.dot{position:absolute;inset-inline-end:18px;inset-block-start:19px;background:#efc688;width:11px;height:11px;border-radius:50%}.diagram-bottom{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.81rem;margin-top:14px}.diagram-bottom span{background:#335748;border-radius:8px;padding:4px 8px}
+h2{font-size:1.26rem;line-height:1.35;margin-bottom:8px} h3{font-size:1rem;line-height:1.38;margin-bottom:6px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:11px}.cards>div,.details>section{padding:15px 17px;border:1px solid var(--border);border-radius:14px;background:var(--card)} .cards p,.details p,.cost p{font-size:.92rem;color:var(--muted)} .num{display:inline-block;font-size:.75rem;font-weight:750;color:var(--accent);background:var(--mint);padding:2px 7px;border-radius:20px;margin-bottom:9px}
+.source{margin-top:8px;font-size:.82rem;color:var(--muted)} .details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-block:20px}.cost{background:var(--warm);padding:16px 18px;border-radius:16px;scroll-margin:16px}.cost p+p{margin-top:8px}
+footer{margin-top:20px;padding-top:13px;border-top:1px solid var(--border);font-size:.82rem;color:var(--muted)} .stamp{margin-top:10px}
+@media(max-width:690px){.wrap{padding-inline:16px}.hero{grid-template-columns:1fr;gap:19px;margin-bottom:24px}.cards,.details{grid-template-columns:1fr}.diagram{max-width:440px}.locale label{max-width:85px;line-height:1.1} article{padding-top:24px}}
+
+.referral{margin-top:16px;padding:16px 18px;border:1px solid var(--border);border-radius:14px;background:var(--card)}
+.referral p,.ref-status{font-size:.89rem;color:var(--muted)}.ref-check,.ref-actions{display:flex;align-items:center;gap:9px;margin-top:10px}.ref-check input{margin:0;flex:none;width:17px;height:17px}.ref-check span{font-size:.88rem}.ref-actions{flex-wrap:wrap}.ref-code{width:140px;background:var(--mint);border:1px solid var(--border);border-radius:8px;padding:8px 10px;letter-spacing:.06em}.ref-actions button{background:var(--card);cursor:pointer}
+.ref-value{color:var(--accent);font-size:1.04rem;margin:8px 0 5px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="https://www.ziyu.co/">Ziyu</a><div class="locale" id="locale" hidden><label id="locale-label" for="language">Language</label><select id="language"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="ja">日本語</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="ko">한국어</option><option value="ar">العربية</option></select></div></div></header>
+<main class="wrap">
+<article data-lang="en" lang="en" dir="ltr" data-title="USD, Bitcoin and a debit card in one app | Xapo Bank · Ziyu">
+<div class="hero"><div><p class="kicker">Independent guide · Product notes</p><h1>USD, Bitcoin and a debit card in one app</h1><p class="intro">Xapo Bank connects a USD account, Bitcoin services and a debit card for eligible residents. Here’s what that means in practice.</p><p class="fee">Annual membership: US$1,000</p><div class="actions"><a class="button primary" href="https://www.xapobank.com/en/help/faq/company-and-membership">Check residence eligibility</a><a class="button secondary" href="#cost-en">Costs and risks</a></div></div>
+<div class="diagram" aria-label="Your balance"><span class="dot"></span><p>Your balance</p><strong><bdi>USD ⇄ BTC</bdi></strong><div class="diagram-line"></div><span><bdi>USD · USDC · USDT</bdi></span><div class="diagram-bottom"><span>Debit card</span><span>USD savings</span></div></div></div>
+<section class="flow"><h2>How the money moves</h2><div class="cards"><div><span class="num">01</span><h3>Add USD or supported stablecoins</h3><p>Receive USD over supported bank rails. Incoming USDC or USDT on supported networks converts to USD; it does not stay in a stablecoin balance.</p></div><div><span class="num">02</span><h3>Buy or sell Bitcoin</h3><p>Use your USD balance to buy BTC in the app, or sell BTC back into USD. Check the quoted price and spread before confirming.</p></div><div><span class="num">03</span><h3>Spend or withdraw cash</h3><p>Use the debit card for eligible in-store and online payments, or a physical card at compatible ATMs. Check issuer and ATM limits and fees.</p></div></div><p class="source"><a href="https://www.xapobank.com/en/help/faq/payments-and-global-transfers">Transfers and card</a></p></section>
+<div class="details"><section><h2>Savings and protection</h2><p>USD Savings can pay interest in BTC; the rate is variable. BTC services are separate. Eligible fiat deposits may be protected by Gibraltar’s deposit guarantee scheme; BTC is not a bank deposit and is not covered.</p><p class="source"><a href="https://www.xapobank.com/en/blog/regulated-crypto-off-ramp">See coverage and custody details</a></p><p class="source">USD banking: Xapo Bank Limited. Bitcoin services: Xapo VASP Limited. <a href="https://www.fsc.gi/regulated-entities/search?regulated_text=xapo">GFSC</a></p></section><section><h2>Phone payments</h2><p>Virtual card and mobile wallet are not the same thing. Apple Pay, Google Pay, WeChat Pay and Alipay support was not verified; check your exact card and region with Xapo.</p></section></div>
+<section class="cost" id="cost-en"><h2>Before paying for membership</h2><p>Annual membership: US$1,000. Confirm residence eligibility, identity requirements, the exchange quote and card charges first. Not offered to US residents under Xapo’s current eligibility FAQ.</p><p>This guide is for people residing where the service is available and its use is lawful. It does not target mainland China residents or provide a workaround for local rules.</p></section>
+<section class="referral">
+<h2>Referral code</h2><h3 class="ref-value">First-year net cost could be about US$500</h3><p>Pay US$1,000 first. With this referral code, eligible new members and the referrer can each receive a one-time reward worth US$500 after 33 days of paid membership, subject to programme terms. Usually paid in BTC; the UK programme pays in USD. This is not an upfront discount or a renewal price. <a href="https://www.xapobank.com/en/referral">Xapo</a></p>
+<p class="source">UK residents: a separate USD programme applies; do not assume this code works there. <a href="https://www.xapobank.com/en/referral-uk">Xapo UK</a></p>
+<p class="source">A qualifying first-fee refund requires notifying Xapo of closure within 30 days of accepting the terms and paying. If you may want a refund, don’t wait for the 33-day referral validation. <a href="https://legal.xapobank.com/tos/bank">Xapo § 18</a></p>
+<label class="ref-check"><input type="checkbox" class="ref-eligible"> <span>I’ve checked that the service and referral are allowed where I live.</span></label>
+<div class="ref-actions" hidden><input dir="ltr" aria-label="Referral code" class="ref-code" value="UKG-KVD-BU" readonly><button type="button" class="button secondary" data-done="Copied" data-fallback="Select the code and copy it manually.">Copy code</button><span class="ref-status" role="status"></span></div>
+</section>
+<footer><p>Referral disclosure: I may receive compensation on qualifying referrals. It is independent and is not financial, legal or tax advice.</p><p class="source">Official sources: <a href="https://www.xapobank.com/en/membership">Membership</a> · <a href="https://www.xapobank.com/en/help/faq/payments-and-global-transfers">Transfers and card</a> · <a href="https://www.xapobank.com/en/help/faq/wealth-and-yield">Savings and risk</a> · <a href="https://legal.xapobank.com/misc/members-referrals">Referral terms</a></p><p class="stamp">Updated · <time datetime="2026-12-14">2026-12-14</time></p></footer>
+</article>
+<article data-lang="zh-CN" lang="zh-CN" dir="ltr" data-title="一个 App，管理美元、比特币和一张借记卡 | Xapo Bank · Ziyu" hidden>
+<div class="hero"><div><p class="kicker">独立指南 · 产品体验说明</p><h1>一个 App，管理美元、比特币和一张借记卡</h1><p class="intro">Xapo Bank 把美元账户、比特币服务和借记卡放在一起。它的价值不是单纯买币，而是把入金、兑换和日常消费接起来。</p><p class="fee">年费为 1,000 美元。</p><div class="actions"><a class="button primary" href="https://www.xapobank.com/en/help/faq/company-and-membership">先查居住地资格</a><a class="button secondary" href="#cost-zh-CN">看费用和风险</a></div></div>
+<div class="diagram" aria-label="账户余额"><span class="dot"></span><p>账户余额</p><strong><bdi>USD ⇄ BTC</bdi></strong><div class="diagram-line"></div><span><bdi>USD · USDC · USDT</bdi></span><div class="diagram-bottom"><span>借记卡</span><span>美元储蓄</span></div></div></div>
+<section class="flow"><h2>钱在 App 里怎么走</h2><div class="cards"><div><span class="num">01</span><h3>美元或稳定币转入</h3><p>可通过受支持的银行通道接收美元；通过支持的网络转入 USDC 或 USDT 后，会兑换成美元余额，不是把稳定币留在账户里。</p></div><div><span class="num">02</span><h3>用美元买 BTC，也能卖回美元</h3><p>App 内可用美元余额买入 BTC，或把 BTC 卖回美元。确认前看实际报价和点差。</p></div><div><span class="num">03</span><h3>刷卡、网上支付和 ATM 取现</h3><p>借记卡可用于受支持的线下消费和线上付款；实体卡可在兼容 ATM 取现。限额及银行、ATM 运营方收费各自适用。</p></div></div><p class="source"><a href="https://www.xapobank.com/en/help/faq/payments-and-global-transfers">转账与用卡</a></p></section>
+<div class="details"><section><h2>利息与保障分开看</h2><p>美元储蓄可以用 BTC 收取浮动利息。BTC 相关服务与美元银行服务不同：符合条件的法币存款可受直布罗陀存款保障，BTC 不是银行存款，不在保障范围内。</p><p class="source"><a href="https://www.xapobank.com/en/blog/regulated-crypto-off-ramp">查看法币保障与 BTC 托管的区别</a></p><p class="source">美元银行服务由 Xapo Bank Limited 提供；比特币服务由 Xapo VASP Limited 提供。两者的监管范围与保障不同。 <a href="https://www.fsc.gi/regulated-entities/search?regulated_text=xapo">GFSC</a></p></section><section><h2>能不能绑手机？</h2><p>虚拟卡不等于手机钱包。未核实 Apple Pay、Google Pay、微信支付或支付宝能否绑定，请向 Xapo 确认具体卡种和地区。</p></section></div>
+<section class="cost" id="cost-zh-CN"><h2>付年费前，先确认适不适合</h2><p>年费为 1,000 美元。先核对常住地资格、身份材料、兑换报价及用卡费用。根据 Xapo 目前的资格说明，美国居民不适用。</p><p>本页仅供居住在服务可用且当地允许使用的司法辖区的读者了解产品，不面向中国大陆居民招揽开户或交易，也不提供绕过当地规则的方法。</p><p class="source"><a href="https://www.csrc.gov.cn/csrc/c100028/c7614318/content.shtml">中国大陆监管规则</a></p></section>
+<section class="referral">
+<h2>推荐码</h2><h3 class="ref-value">满足条件后，首年净成本约 500 美元</h3><p>先按原价支付 1,000 美元。使用此推荐码，符合条件的新会员在付费满 33 天并通过验证后，双方可各获一次价值 500 美元的奖励。通常以 BTC 发放，英国方案以美元发放。不是开户立减，也不是续费价格。 <a href="https://www.xapobank.com/en/referral">Xapo</a></p>
+<p class="source">英国居民适用单独的美元奖励计划，不要假定此码适用。 <a href="https://www.xapobank.com/en/referral-uk">Xapo UK</a></p>
+<p class="source">符合条件的首笔年费退款，须在接受条款并付款后 30 天内通知 Xapo 销户。如考虑退款，不要等到第 33 天完成奖励验证。 <a href="https://legal.xapobank.com/tos/bank">Xapo § 18</a></p>
+<label class="ref-check"><input type="checkbox" class="ref-eligible"> <span>我已确认居住地允许使用该服务及推荐计划。</span></label>
+<div class="ref-actions" hidden><input dir="ltr" aria-label="推荐码" class="ref-code" value="UKG-KVD-BU" readonly><button type="button" class="button secondary" data-done="已复制" data-fallback="请手动复制已选中的推荐码。">复制推荐码</button><span class="ref-status" role="status"></span></div>
+</section>
+<footer><p>利益披露：符合条件的推荐可能让我获得报酬。本文为独立产品说明，不构成投资、法律或税务建议。</p><p class="source">官方资料: <a href="https://www.xapobank.com/en/membership">会员条件</a> · <a href="https://www.xapobank.com/en/help/faq/payments-and-global-transfers">转账与用卡</a> · <a href="https://www.xapobank.com/en/help/faq/wealth-and-yield">储蓄与风险</a> · <a href="https://legal.xapobank.com/misc/members-referrals">推荐条款</a></p><p class="stamp">更新于 · <time datetime="2026-12-14">2026-12-14</time></p></footer>
+</article>
+<article data-lang="zh-TW" lang="zh-TW" dir="ltr" data-title="一個 App，管理美元、比特幣和一張簽帳金融卡 | Xapo Bank · Ziyu" hidden>
+<div class="hero"><div><p class="kicker">獨立指南 · 產品說明</p><h1>一個 App，管理美元、比特幣和一張簽帳金融卡</h1><p class="intro">Xapo Bank 把美元帳戶、比特幣服務和簽帳金融卡放在一起。重點是銜接入金、兌換與日常消費。</p><p class="fee">年費為 1,000 美元。</p><div class="actions"><a class="button primary" href="https://www.xapobank.com/en/help/faq/company-and-membership">先查居住地資格</a><a class="button secondary" href="#cost-zh-TW">查看費用與風險</a></div></div>
+<div class="diagram" aria-label="帳戶餘額"><span class="dot"></span><p>帳戶餘額</p><strong><bdi>USD ⇄ BTC</bdi></strong><div class="diagram-line"></div><span><bdi>USD · USDC · USDT</bdi></span><div class="diagram-bottom"><span>簽帳金融卡</span><span>美元儲蓄</span></div></div></div>
+<section class="flow"><h2>資金如何使用</h2><div class="cards"><div><span class="num">01</span><h3>轉入美元或支援的穩定幣</h3><p>透過支援的銀行管道收取美元。經支援網路轉入的 USDC 或 USDT 會兌換成美元，不會保留為穩定幣餘額。</p></div><div><span class="num">02</span><h3>買賣比特幣</h3><p>在 App 用美元購買 BTC，也可將 BTC 賣回美元。確認前請查看實際報價與買賣價差。</p></div><div><span class="num">03</span><h3>刷卡、網購及 ATM 提款</h3><p>簽帳金融卡可用於支援的實體及網路商家；實體卡可在相容 ATM 提款。請確認限額，以及銀行或 ATM 業者的費用。</p></div></div><p class="source"><a href="https://www.xapobank.com/en/help/faq/payments-and-global-transfers">轉帳與用卡</a></p></section>
+<div class="details"><section><h2>利息與保障</h2><p>美元儲蓄可收取以 BTC 支付的浮動利息。符合條件的法幣存款可受直布羅陀存款保障；BTC 不是銀行存款，不在保障範圍。</p><p class="source"><a href="https://www.xapobank.com/en/blog/regulated-crypto-off-ramp">查看法幣保障和 BTC 託管差異</a></p><p class="source">美元銀行服務由 Xapo Bank Limited 提供；比特幣服務由 Xapo VASP Limited 提供。規管與保障範圍不同。 <a href="https://www.fsc.gi/regulated-entities/search?regulated_text=xapo">GFSC</a></p></section><section><h2>可以綁定手機嗎？</h2><p>虛擬卡不等於行動支付。未確認 Apple Pay、Google Pay、微信支付或支付寶支援情況；請按卡種與地區向 Xapo 查詢。</p></section></div>
+<section class="cost" id="cost-zh-TW"><h2>支付年費之前</h2><p>年費為 1,000 美元。先核對常住地資格、身分文件、兌換報價及用卡費用。依 Xapo 現行說明，美國居民不適用。</p><p>內容供居住地允許使用且服務可用的讀者參考，不向中國大陸居民招攬開戶或交易，也不提供規避當地規定的方法。</p><p class="source"><a href="https://www.csrc.gov.cn/csrc/c100028/c7614318/content.shtml">中國大陸監管規則</a></p></section>
+<section class="referral">
+<h2>推薦碼</h2><h3 class="ref-value">符合條件後，首年淨成本約 500 美元</h3><p>先按原價支付 1,000 美元。使用此推薦碼，符合條件的新會員付費滿 33 天並通過驗證後，雙方可各獲一次價值 500 美元的獎勵。通常以 BTC 發放，英國方案以美元發放。不是即時折扣或續約價格。 <a href="https://www.xapobank.com/en/referral">Xapo</a></p>
+<p class="source">英國居民適用獨立的美元獎勵計畫，請勿假定此碼適用。 <a href="https://www.xapobank.com/en/referral-uk">Xapo UK</a></p>
+<p class="source">符合條件的首筆年費退款，須在接受條款並付款後 30 天內通知 Xapo 銷戶。如考慮退款，請勿等到第 33 天完成獎勵驗證。 <a href="https://legal.xapobank.com/tos/bank">Xapo § 18</a></p>
+<label class="ref-check"><input type="checkbox" class="ref-eligible"> <span>我已確認居住地允許使用服務及推薦計畫。</span></label>
+<div class="ref-actions" hidden><input dir="ltr" aria-label="推薦碼" class="ref-code" value="UKG-KVD-BU" readonly><button type="button" class="button secondary" data-done="已複製" data-fallback="請手動複製已選取的推薦碼。">複製推薦碼</button><span class="ref-status" role="status"></span></div>
+</section>
+<footer><p>利益揭露：符合條件的推薦可能讓我獲得報酬。不構成投資、法律或稅務建議。</p><p class="source">官方資料: <a href="https://www.xapobank.com/en/membership">會員條件</a> · <a href="https://www.xapobank.com/en/help/faq/payments-and-global-transfers">轉帳與用卡</a> · <a href="https://www.xapobank.com/en/help/faq/wealth-and-yield">儲蓄與風險</a> · <a href="https://legal.xapobank.com/misc/members-referrals">推薦條款</a></p><p class="stamp">更新於 · <time datetime="2026-12-14">2026-12-14</time></p></footer>
+</article>
+<article data-lang="ja" lang="ja" dir="ltr" data-title="米ドル、ビットコイン、デビットカードを1つのアプリで | Xapo Bank · Ziyu" hidden>
+<div class="hero"><div><p class="kicker">独立ガイド · サービス解説</p><h1>米ドル、ビットコイン、デビットカードを1つのアプリで</h1><p class="intro">Xapo Bankは、利用資格を満たす居住者向けに米ドル口座、ビットコイン関連サービス、デビットカードを提供しています。</p><p class="fee">年会費は1,000米ドルです</p><div class="actions"><a class="button primary" href="https://www.xapobank.com/en/help/faq/company-and-membership">居住地の利用条件を確認</a><a class="button secondary" href="#cost-ja">費用とリスク</a></div></div>
+<div class="diagram" aria-label="残高"><span class="dot"></span><p>残高</p><strong><bdi>USD ⇄ BTC</bdi></strong><div class="diagram-line"></div><span><bdi>USD · USDC · USDT</bdi></span><div class="diagram-bottom"><span>デビットカード</span><span>米ドル貯蓄</span></div></div></div>
+<section class="flow"><h2>資金の流れ</h2><div class="cards"><div><span class="num">01</span><h3>米ドルまたは対応ステーブルコインを入金</h3><p>対応する銀行送金で米ドルを受け取れます。対応ネットワークで受け取ったUSDC・USDTは米ドルに換算され、ステーブルコイン残高としては残りません。</p></div><div><span class="num">02</span><h3>ビットコインの売買</h3><p>アプリで米ドルを使ってBTCを購入したり、BTCを売って米ドルに戻したりできます。確定前に提示価格とスプレッドを確認してください。</p></div><div><span class="num">03</span><h3>カード決済とATM出金</h3><p>対応する店舗やオンラインでデビットカードを利用できます。対応ATMでは物理カードで出金できます。上限やATM側の手数料をご確認ください。</p></div></div><p class="source"><a href="https://www.xapobank.com/en/help/faq/payments-and-global-transfers">送金とカード</a></p></section>
+<div class="details"><section><h2>利息と保護制度</h2><p>米ドル貯蓄には、変動金利に基づく利息がBTCで支払われる場合があります。対象となる法定通貨預金と異なり、BTCはジブラルタルの預金保護の対象外です。</p><p class="source"><a href="https://www.xapobank.com/en/blog/regulated-crypto-off-ramp">預金保護と保管の違い</a></p><p class="source">米ドルの銀行サービスは Xapo Bank Limited、ビットコイン関連サービスは Xapo VASP Limited が提供します。 <a href="https://www.fsc.gi/regulated-entities/search?regulated_text=xapo">GFSC</a></p></section><section><h2>スマートフォン決済</h2><p>バーチャルカードとモバイルウォレットは別です。Apple Pay、Google Payなどへの対応は未確認です。カードの種類と地域ごとにXapoへご確認ください。</p></section></div>
+<section class="cost" id="cost-ja"><h2>年会費を支払う前に</h2><p>年会費は1,000米ドルです。居住地、本人確認、交換レート、カードの費用を先に確認してください。Xapoの現行案内では米国居住者は対象外です。</p><p>本ページは、サービス提供地域で利用が認められている居住者向けの情報です。日本語版の存在は日本での利用資格を保証しません。中国本土向けの勧誘や規制回避の案内は行いません。</p></section>
+<section class="referral">
+<h2>紹介コード</h2><h3 class="ref-value">条件を満たすと初年度の実質負担は約500米ドル</h3><p>最初に年会費1,000米ドルを支払います。この紹介コードを使用し、有料会員として33日間を経過して条件を満たすと、新規会員と紹介者の双方が一度限り500米ドル相当の特典を受け取れます。通常はBTC、英国の制度では米ドルで支払われます。決済時の割引や更新料金ではありません。 <a href="https://www.xapobank.com/en/referral">Xapo</a></p>
+<p class="source">英国には別の米ドル建てプログラムがあり、このコードが使えるとは限りません。 <a href="https://www.xapobank.com/en/referral-uk">Xapo UK</a></p>
+<p class="source">初回会費の返金は条件付きです。規約に同意し支払ってから30日以内に、Xapoに解約の意思を伝える必要があります。返金を検討する場合は、33日間の特典確認を待たないでください。 <a href="https://legal.xapobank.com/tos/bank">Xapo § 18</a></p>
+<label class="ref-check"><input type="checkbox" class="ref-eligible"> <span>居住地でサービスと紹介制度の利用が認められていることを確認しました。</span></label>
+<div class="ref-actions" hidden><input dir="ltr" aria-label="紹介コード" class="ref-code" value="UKG-KVD-BU" readonly><button type="button" class="button secondary" data-done="コピーしました" data-fallback="選択したコードを手動でコピーしてください。">コードをコピー</button><span class="ref-status" role="status"></span></div>
+</section>
+<footer><p>開示：条件を満たす紹介により報酬を受け取る場合があります。投資・法律・税務の助言ではありません。</p><p class="source">公式情報: <a href="https://www.xapobank.com/en/membership">利用条件</a> · <a href="https://www.xapobank.com/en/help/faq/payments-and-global-transfers">送金とカード</a> · <a href="https://www.xapobank.com/en/help/faq/wealth-and-yield">貯蓄とリスク</a> · <a href="https://legal.xapobank.com/misc/members-referrals">紹介条件</a></p><p class="stamp">更新日 · <time datetime="2026-12-14">2026-12-14</time></p></footer>
+</article>
+<article data-lang="es" lang="es" dir="ltr" data-title="Dólares, bitcoin y tarjeta de débito en una sola app | Xapo Bank · Ziyu" hidden>
+<div class="hero"><div><p class="kicker">Guía independiente · Información del producto</p><h1>Dólares, bitcoin y tarjeta de débito en una sola app</h1><p class="intro">Xapo Bank reúne una cuenta en USD, servicios de bitcoin y una tarjeta de débito para residentes que cumplan los requisitos.</p><p class="fee">Cuota anual: 1.000 USD</p><div class="actions"><a class="button primary" href="https://www.xapobank.com/en/help/faq/company-and-membership">Consultar requisitos de residencia</a><a class="button secondary" href="#cost-es">Costes y riesgos</a></div></div>
+<div class="diagram" aria-label="Saldo"><span class="dot"></span><p>Saldo</p><strong><bdi>USD ⇄ BTC</bdi></strong><div class="diagram-line"></div><span><bdi>USD · USDC · USDT</bdi></span><div class="diagram-bottom"><span>Tarjeta de débito</span><span>Ahorro en USD</span></div></div></div>
+<section class="flow"><h2>Cómo se mueve el dinero</h2><div class="cards"><div><span class="num">01</span><h3>Recibir USD o monedas estables compatibles</h3><p>Puedes recibir USD por vías bancarias compatibles. Los USDC o USDT recibidos por una red admitida se convierten a USD; no quedan como saldo en monedas estables.</p></div><div><span class="num">02</span><h3>Comprar o vender bitcoin</h3><p>Puedes comprar BTC con el saldo en USD o vender BTC para volver a USD. Revisa el precio y el diferencial antes de confirmar.</p></div><div><span class="num">03</span><h3>Pagar con tarjeta y retirar efectivo</h3><p>La tarjeta de débito sirve en comercios físicos y en línea compatibles. La tarjeta física permite retirar efectivo en cajeros compatibles; consulta límites y cargos del operador.</p></div></div><p class="source"><a href="https://www.xapobank.com/en/help/faq/payments-and-global-transfers">Transferencias y tarjeta</a></p></section>
+<div class="details"><section><h2>Ahorro y protección</h2><p>El ahorro en USD puede generar intereses variables pagados en BTC. Los depósitos elegibles en moneda fiduciaria pueden estar cubiertos por la garantía de Gibraltar; el BTC no es un depósito bancario ni está cubierto.</p><p class="source"><a href="https://www.xapobank.com/en/blog/regulated-crypto-off-ramp">Protección y custodia</a></p><p class="source">Servicios bancarios en USD: Xapo Bank Limited. Servicios de bitcoin: Xapo VASP Limited. <a href="https://www.fsc.gi/regulated-entities/search?regulated_text=xapo">GFSC</a></p></section><section><h2>Pagar con el móvil</h2><p>Una tarjeta virtual no equivale a una billetera móvil. No hemos confirmado Apple Pay, Google Pay ni otras billeteras; consulta con Xapo para tu tarjeta y región.</p></section></div>
+<section class="cost" id="cost-es"><h2>Antes de pagar la cuota</h2><p>Cuota anual: 1.000 USD. Comprueba residencia, identificación, tipo de cambio y cargos. Según Xapo, el servicio no está disponible para residentes en EE. UU.</p><p>Esta información se dirige a residentes de jurisdicciones donde el servicio esté disponible y su uso esté permitido. No se dirige a residentes de China continental ni describe cómo eludir restricciones.</p></section>
+<section class="referral">
+<h2>Código de referido</h2><h3 class="ref-value">El coste neto del primer año puede ser de unos 500 USD</h3><p>Primero se pagan 1.000 USD. Con este código, el nuevo miembro y quien lo refiere pueden recibir una recompensa única equivalente a 500 USD cada uno tras 33 días de membresía pagada y si cumplen las condiciones. Se suele pagar en BTC; en el programa británico, en USD. No es un descuento al pagar ni el precio de renovación. <a href="https://www.xapobank.com/en/referral">Xapo</a></p>
+<p class="source">El Reino Unido tiene un programa separado en USD; no des por hecho que este código se aplica allí. <a href="https://www.xapobank.com/en/referral-uk">Xapo UK</a></p>
+<p class="source">Para optar al reembolso inicial, avisa a Xapo del cierre en un plazo de 30 días desde la aceptación de las condiciones y el pago. Si consideras pedir un reembolso, no esperes a la validación de 33 días. <a href="https://legal.xapobank.com/tos/bank">Xapo § 18</a></p>
+<label class="ref-check"><input type="checkbox" class="ref-eligible"> <span>He comprobado que el servicio y el programa se permiten en mi lugar de residencia.</span></label>
+<div class="ref-actions" hidden><input dir="ltr" aria-label="Código de referido" class="ref-code" value="UKG-KVD-BU" readonly><button type="button" class="button secondary" data-done="Copiado" data-fallback="Copia manualmente el código seleccionado.">Copiar código</button><span class="ref-status" role="status"></span></div>
+</section>
+<footer><p>Puedo recibir una compensación por referidos elegibles. No constituye asesoramiento financiero, jurídico o fiscal.</p><p class="source">Fuentes oficiales: <a href="https://www.xapobank.com/en/membership">Membresía</a> · <a href="https://www.xapobank.com/en/help/faq/payments-and-global-transfers">Transferencias y tarjeta</a> · <a href="https://www.xapobank.com/en/help/faq/wealth-and-yield">Ahorro y riesgos</a> · <a href="https://legal.xapobank.com/misc/members-referrals">Condiciones de referidos</a></p><p class="stamp">Actualizado · <time datetime="2026-12-14">2026-12-14</time></p></footer>
+</article>
+<article data-lang="pt" lang="pt" dir="ltr" data-title="Dólares, bitcoin e cartão de débito em um só app | Xapo Bank · Ziyu" hidden>
+<div class="hero"><div><p class="kicker">Guia independente · Informações sobre o produto</p><h1>Dólares, bitcoin e cartão de débito em um só app</h1><p class="intro">O Xapo Bank reúne conta em USD, serviços de bitcoin e cartão de débito para residentes elegíveis.</p><p class="fee">Anuidade: US$ 1.000</p><div class="actions"><a class="button primary" href="https://www.xapobank.com/en/help/faq/company-and-membership">Consultar regras de residência</a><a class="button secondary" href="#cost-pt">Custos e riscos</a></div></div>
+<div class="diagram" aria-label="Saldo"><span class="dot"></span><p>Saldo</p><strong><bdi>USD ⇄ BTC</bdi></strong><div class="diagram-line"></div><span><bdi>USD · USDC · USDT</bdi></span><div class="diagram-bottom"><span>Cartão de débito</span><span>Poupança em USD</span></div></div></div>
+<section class="flow"><h2>Como o dinheiro circula</h2><div class="cards"><div><span class="num">01</span><h3>Receber USD ou stablecoins aceitas</h3><p>Receba USD pelos canais bancários aceitos. USDC ou USDT recebidos por redes compatíveis são convertidos em USD e não ficam como saldo em stablecoins.</p></div><div><span class="num">02</span><h3>Comprar ou vender bitcoin</h3><p>Use o saldo em USD para comprar BTC ou venda BTC para voltar a USD. Confira a cotação e o spread antes de confirmar.</p></div><div><span class="num">03</span><h3>Pagar com cartão e sacar</h3><p>Use o cartão de débito em compras presenciais ou online aceitas. O cartão físico permite saques em caixas compatíveis. Verifique limites e possíveis tarifas do operador.</p></div></div><p class="source"><a href="https://www.xapobank.com/en/help/faq/payments-and-global-transfers">Transferências e cartão</a></p></section>
+<div class="details"><section><h2>Rendimento e proteção</h2><p>A poupança em USD pode pagar juros variáveis em BTC. Depósitos elegíveis em moeda fiduciária podem ter a proteção de Gibraltar; BTC não é depósito bancário e não tem essa cobertura.</p><p class="source"><a href="https://www.xapobank.com/en/blog/regulated-crypto-off-ramp">Proteção e custódia</a></p><p class="source">Serviços bancários em USD: Xapo Bank Limited. Serviços de bitcoin: Xapo VASP Limited. <a href="https://www.fsc.gi/regulated-entities/search?regulated_text=xapo">GFSC</a></p></section><section><h2>Pagamento pelo celular</h2><p>Cartão virtual e carteira digital não são a mesma coisa. Apple Pay, Google Pay e outras carteiras não foram confirmados; consulte o Xapo para seu cartão e região.</p></section></div>
+<section class="cost" id="cost-pt"><h2>Antes de pagar a anuidade</h2><p>Anuidade: US$ 1.000. Confira elegibilidade por residência, documentos, cotação e tarifas. Segundo o Xapo, residentes nos Estados Unidos não podem aderir.</p><p>Informação para residentes de jurisdições onde o serviço está disponível e seu uso é permitido. Não é direcionada a residentes da China continental nem ensina a contornar regras.</p></section>
+<section class="referral">
+<h2>Código de indicação</h2><h3 class="ref-value">O custo líquido do primeiro ano pode ficar em cerca de US$ 500</h3><p>Pague primeiro US$ 1.000. Com este código, o novo membro e quem o indicou podem receber uma recompensa única de US$ 500 cada após 33 dias de adesão paga, se cumprirem as condições. Geralmente é paga em BTC; no programa do Reino Unido, em USD. Não é desconto imediato nem preço de renovação. <a href="https://www.xapobank.com/en/referral">Xapo</a></p>
+<p class="source">O Reino Unido tem um programa separado em USD; não presuma que este código se aplica lá. <a href="https://www.xapobank.com/en/referral-uk">Xapo UK</a></p>
+<p class="source">O reembolso da primeira anuidade, quando elegível, exige avisar a Xapo do encerramento em até 30 dias após aceitar os termos e pagar. Se considerar pedir reembolso, não espere a validação de 33 dias. <a href="https://legal.xapobank.com/tos/bank">Xapo § 18</a></p>
+<label class="ref-check"><input type="checkbox" class="ref-eligible"> <span>Confirmei que o serviço e o programa são permitidos onde moro.</span></label>
+<div class="ref-actions" hidden><input dir="ltr" aria-label="Código de indicação" class="ref-code" value="UKG-KVD-BU" readonly><button type="button" class="button secondary" data-done="Copiado" data-fallback="Copie manualmente o código selecionado.">Copiar código</button><span class="ref-status" role="status"></span></div>
+</section>
+<footer><p>Posso receber uma remuneração por indicações qualificadas. Não é aconselhamento financeiro, jurídico ou tributário.</p><p class="source">Fontes oficiais: <a href="https://www.xapobank.com/en/membership">Adesão</a> · <a href="https://www.xapobank.com/en/help/faq/payments-and-global-transfers">Transferências e cartão</a> · <a href="https://www.xapobank.com/en/help/faq/wealth-and-yield">Poupança e riscos</a> · <a href="https://legal.xapobank.com/misc/members-referrals">Regras de indicação</a></p><p class="stamp">Atualizado · <time datetime="2026-12-14">2026-12-14</time></p></footer>
+</article>
+<article data-lang="fr" lang="fr" dir="ltr" data-title="Dollars, bitcoin et carte de débit dans une seule application | Xapo Bank · Ziyu" hidden>
+<div class="hero"><div><p class="kicker">Guide indépendant · Présentation du produit</p><h1>Dollars, bitcoin et carte de débit dans une seule application</h1><p class="intro">Xapo Bank réunit un compte en USD, des services bitcoin et une carte de débit pour les résidents éligibles.</p><p class="fee">Cotisation annuelle : 1 000 USD</p><div class="actions"><a class="button primary" href="https://www.xapobank.com/en/help/faq/company-and-membership">Vérifier les conditions de résidence</a><a class="button secondary" href="#cost-fr">Frais et risques</a></div></div>
+<div class="diagram" aria-label="Solde"><span class="dot"></span><p>Solde</p><strong><bdi>USD ⇄ BTC</bdi></strong><div class="diagram-line"></div><span><bdi>USD · USDC · USDT</bdi></span><div class="diagram-bottom"><span>Carte de débit</span><span>Épargne en USD</span></div></div></div>
+<section class="flow"><h2>Le parcours des fonds</h2><div class="cards"><div><span class="num">01</span><h3>Recevoir des USD ou des stablecoins compatibles</h3><p>Les USD peuvent arriver par les voies bancaires compatibles. Les USDC ou USDT reçus sur un réseau pris en charge sont convertis en USD et ne restent pas en stablecoins.</p></div><div><span class="num">02</span><h3>Acheter ou vendre du bitcoin</h3><p>Achetez du BTC avec le solde en USD ou revendez du BTC contre des USD. Vérifiez le cours et l’écart entre achat et vente avant de confirmer.</p></div><div><span class="num">03</span><h3>Payer par carte et retirer des espèces</h3><p>La carte de débit permet de payer chez les commerçants et en ligne lorsque la carte est acceptée. La carte physique permet aussi de retirer aux distributeurs compatibles; des limites et frais peuvent s’appliquer.</p></div></div><p class="source"><a href="https://www.xapobank.com/en/help/faq/payments-and-global-transfers">Virements et carte</a></p></section>
+<div class="details"><section><h2>Épargne et protection</h2><p>L’épargne en USD peut générer des intérêts variables, versés en BTC. Les dépôts fiduciaires admissibles peuvent bénéficier de la garantie de Gibraltar; le BTC n’est pas un dépôt bancaire et n’est pas couvert.</p><p class="source"><a href="https://www.xapobank.com/en/blog/regulated-crypto-off-ramp">Garantie et conservation</a></p><p class="source">Services bancaires en USD : Xapo Bank Limited. Services bitcoin : Xapo VASP Limited. <a href="https://www.fsc.gi/regulated-entities/search?regulated_text=xapo">GFSC</a></p></section><section><h2>Paiement mobile</h2><p>Carte virtuelle et portefeuille mobile sont deux choses différentes. Apple Pay, Google Pay et les autres portefeuilles n’ont pas été confirmés; vérifiez auprès de Xapo pour votre carte et région.</p></section></div>
+<section class="cost" id="cost-fr"><h2>Avant de payer l’adhésion</h2><p>Cotisation annuelle : 1 000 USD. Vérifiez votre résidence, les justificatifs, le cours et les frais de carte. Selon Xapo, les résidents des États-Unis ne sont pas éligibles.</p><p>Ces informations concernent les résidents des juridictions où le service est disponible et autorisé. Elles ne ciblent pas les résidents de Chine continentale et ne proposent aucun contournement.</p></section>
+<section class="referral">
+<h2>Code de parrainage</h2><h3 class="ref-value">Le coût net de la première année peut être d’environ 500 USD</h3><p>La cotisation initiale est de 1 000 USD. Avec ce code, le nouveau membre et le parrain peuvent chacun recevoir une récompense unique équivalente à 500 USD après 33 jours d’adhésion payante, sous conditions. Généralement versée en BTC, en USD dans le programme britannique. Ce n’est ni une remise immédiate ni un tarif de renouvellement. <a href="https://www.xapobank.com/en/referral">Xapo</a></p>
+<p class="source">Le Royaume-Uni a un programme distinct en USD ; ne présumez pas que ce code y est valable. <a href="https://www.xapobank.com/en/referral-uk">Xapo UK</a></p>
+<p class="source">Pour pouvoir obtenir le remboursement de la première cotisation, signalez la clôture à Xapo dans les 30 jours suivant l’acceptation des conditions et le paiement. N’attendez pas la validation de 33 jours pour vous décider. <a href="https://legal.xapobank.com/tos/bank">Xapo § 18</a></p>
+<label class="ref-check"><input type="checkbox" class="ref-eligible"> <span>J’ai vérifié que le service et le parrainage sont autorisés dans mon lieu de résidence.</span></label>
+<div class="ref-actions" hidden><input dir="ltr" aria-label="Code de parrainage" class="ref-code" value="UKG-KVD-BU" readonly><button type="button" class="button secondary" data-done="Copié" data-fallback="Copiez manuellement le code sélectionné.">Copier le code</button><span class="ref-status" role="status"></span></div>
+</section>
+<footer><p>Une recommandation éligible peut me donner droit à une rémunération. Il ne constitue pas un conseil financier, juridique ou fiscal.</p><p class="source">Sources officielles: <a href="https://www.xapobank.com/en/membership">Adhésion</a> · <a href="https://www.xapobank.com/en/help/faq/payments-and-global-transfers">Virements et carte</a> · <a href="https://www.xapobank.com/en/help/faq/wealth-and-yield">Épargne et risques</a> · <a href="https://legal.xapobank.com/misc/members-referrals">Conditions de parrainage</a></p><p class="stamp">Mis à jour · <time datetime="2026-12-14">2026-12-14</time></p></footer>
+</article>
+<article data-lang="ko" lang="ko" dir="ltr" data-title="달러, 비트코인, 직불카드를 하나의 앱에서 | Xapo Bank · Ziyu" hidden>
+<div class="hero"><div><p class="kicker">독립 가이드 · 제품 안내</p><h1>달러, 비트코인, 직불카드를 하나의 앱에서</h1><p class="intro">Xapo Bank는 이용 요건을 충족하는 거주자에게 USD 계좌, 비트코인 서비스와 직불카드를 제공합니다.</p><p class="fee">연회비는 미화 1,000달러입니다</p><div class="actions"><a class="button primary" href="https://www.xapobank.com/en/help/faq/company-and-membership">거주지 자격 확인</a><a class="button secondary" href="#cost-ko">비용과 위험</a></div></div>
+<div class="diagram" aria-label="잔액"><span class="dot"></span><p>잔액</p><strong><bdi>USD ⇄ BTC</bdi></strong><div class="diagram-line"></div><span><bdi>USD · USDC · USDT</bdi></span><div class="diagram-bottom"><span>직불카드</span><span>USD 저축</span></div></div></div>
+<section class="flow"><h2>자금 흐름</h2><div class="cards"><div><span class="num">01</span><h3>USD 또는 지원 스테이블코인 입금</h3><p>지원되는 은행 송금으로 USD를 받을 수 있습니다. 지원 네트워크로 입금한 USDC 또는 USDT는 USD로 전환되며 스테이블코인 잔액으로 남지 않습니다.</p></div><div><span class="num">02</span><h3>비트코인 매수·매도</h3><p>앱에서 USD로 BTC를 구매하거나 BTC를 매도해 USD로 바꿀 수 있습니다. 확정 전 가격과 스프레드를 확인하세요.</p></div><div><span class="num">03</span><h3>카드 결제 및 ATM 인출</h3><p>카드를 받는 온라인 및 오프라인 가맹점에서 결제할 수 있습니다. 호환 ATM에서 실물 카드로 인출할 수 있으며 한도와 수수료를 확인해야 합니다.</p></div></div><p class="source"><a href="https://www.xapobank.com/en/help/faq/payments-and-global-transfers">송금 및 카드</a></p></section>
+<div class="details"><section><h2>저축과 보호</h2><p>USD 저축의 변동 이자는 BTC로 지급될 수 있습니다. 적격 법정화폐 예금은 지브롤터 예금보호제도의 적용을 받을 수 있지만, BTC는 예금이 아니며 보호되지 않습니다.</p><p class="source"><a href="https://www.xapobank.com/en/blog/regulated-crypto-off-ramp">예금보호 및 보관 안내</a></p><p class="source">USD 은행 서비스는 Xapo Bank Limited, 비트코인 서비스는 Xapo VASP Limited가 제공합니다. <a href="https://www.fsc.gi/regulated-entities/search?regulated_text=xapo">GFSC</a></p></section><section><h2>모바일 결제</h2><p>가상 카드와 모바일 지갑은 다릅니다. Apple Pay, Google Pay 등의 지원 여부는 확인되지 않았으므로 카드 유형과 지역별로 Xapo에 문의하세요.</p></section></div>
+<section class="cost" id="cost-ko"><h2>연회비 결제 전 확인</h2><p>연회비는 미화 1,000달러입니다. 거주지, 신원 확인, 환전 견적과 카드 비용을 확인하세요. Xapo 안내상 미국 거주자는 대상이 아닙니다.</p><p>서비스가 제공되고 현지에서 이용이 허용되는 지역의 거주자를 위한 정보입니다. 중국 본토 거주자를 대상으로 권유하거나 규정 우회 방법을 안내하지 않습니다.</p></section>
+<section class="referral">
+<h2>추천 코드</h2><h3 class="ref-value">조건 충족 시 첫해 실질 비용은 약 500달러</h3><p>먼저 1,000달러를 결제합니다. 이 추천 코드를 사용하고 유료 멤버십 33일을 채운 뒤 조건을 충족하면 신규 회원과 추천인이 각각 500달러 상당의 일회성 보상을 받을 수 있습니다. 일반적으로 BTC로, 영국 프로그램에서는 USD로 지급됩니다. 즉시 할인이나 갱신 요금은 아닙니다. <a href="https://www.xapobank.com/en/referral">Xapo</a></p>
+<p class="source">영국에서는 별도의 USD 프로그램이 적용되므로 이 코드가 적용된다고 가정하지 마세요. <a href="https://www.xapobank.com/en/referral-uk">Xapo UK</a></p>
+<p class="source">첫 회비 환불 자격을 충족하려면 약관 동의 및 결제 후 30일 이내에 Xapo에 계좌 해지를 알려야 합니다. 환불을 고려한다면 33일간의 추천 검증이 끝날 때까지 기다리지 마세요. <a href="https://legal.xapobank.com/tos/bank">Xapo § 18</a></p>
+<label class="ref-check"><input type="checkbox" class="ref-eligible"> <span>거주 지역에서 서비스와 추천 프로그램을 이용할 수 있는지 확인했습니다.</span></label>
+<div class="ref-actions" hidden><input dir="ltr" aria-label="추천 코드" class="ref-code" value="UKG-KVD-BU" readonly><button type="button" class="button secondary" data-done="복사 완료" data-fallback="선택된 코드를 직접 복사해 주세요.">코드 복사</button><span class="ref-status" role="status"></span></div>
+</section>
+<footer><p>조건을 충족하는 추천으로 보상을 받을 수 있습니다. 금융·법률·세무 자문이 아닙니다.</p><p class="source">공식 자료: <a href="https://www.xapobank.com/en/membership">멤버십</a> · <a href="https://www.xapobank.com/en/help/faq/payments-and-global-transfers">송금 및 카드</a> · <a href="https://www.xapobank.com/en/help/faq/wealth-and-yield">저축과 위험</a> · <a href="https://legal.xapobank.com/misc/members-referrals">추천 약관</a></p><p class="stamp">업데이트 · <time datetime="2026-12-14">2026-12-14</time></p></footer>
+</article>
+<article data-lang="ar" lang="ar" dir="rtl" data-title="الدولار والبيتكوين وبطاقة خصم في تطبيق واحد | Xapo Bank · Ziyu" hidden>
+<div class="hero"><div><p class="kicker">دليل مستقل · معلومات عن المنتج</p><h1>الدولار والبيتكوين وبطاقة خصم في تطبيق واحد</h1><p class="intro">يجمع Xapo Bank بين حساب بالدولار وخدمات البيتكوين وبطاقة خصم للمقيمين المؤهلين.</p><p class="fee">العضوية السنوية: 1,000 دولار أمريكي</p><div class="actions"><a class="button primary" href="https://www.xapobank.com/en/help/faq/company-and-membership">تحقق من أهلية الإقامة</a><a class="button secondary" href="#cost-ar">التكاليف والمخاطر</a></div></div>
+<div class="diagram" aria-label="الرصيد"><span class="dot"></span><p>الرصيد</p><strong><bdi>USD ⇄ BTC</bdi></strong><div class="diagram-line"></div><span><bdi>USD · USDC · USDT</bdi></span><div class="diagram-bottom"><span>بطاقة الخصم</span><span>الادخار بالدولار</span></div></div></div>
+<section class="flow"><h2>كيف تنتقل الأموال</h2><div class="cards"><div><span class="num">01</span><h3>استلام الدولار أو العملات المستقرة المدعومة</h3><p>يمكن استلام الدولار عبر قنوات مصرفية مدعومة. وتُحوّل USDC أو USDT الواردة عبر شبكة مدعومة إلى الدولار ولا تبقى كرصيد عملة مستقرة.</p></div><div><span class="num">02</span><h3>شراء البيتكوين أو بيعه</h3><p>يمكن شراء BTC من رصيد الدولار أو بيعه لاستلام الدولار. تحقّق من السعر والفارق السعري قبل التأكيد.</p></div><div><span class="num">03</span><h3>الدفع بالبطاقة والسحب النقدي</h3><p>يمكن الدفع لدى التجار الذين يقبلون البطاقة وفي المتاجر الإلكترونية. وتتيح البطاقة الفعلية السحب من أجهزة الصراف المتوافقة، وفق الحدود والرسوم المعمول بها.</p></div></div><p class="source"><a href="https://www.xapobank.com/en/help/faq/payments-and-global-transfers">التحويلات والبطاقة</a></p></section>
+<div class="details"><section><h2>الادخار والحماية</h2><p>قد يدفع ادخار الدولار فائدة متغيرة بالبيتكوين. قد يشمل نظام ضمان الودائع في جبل طارق الودائع النقدية المؤهلة، أما BTC فليس وديعة مصرفية ولا يشمله الضمان.</p><p class="source"><a href="https://www.xapobank.com/en/blog/regulated-crypto-off-ramp">الضمان والحفظ</a></p><p class="source">الخدمات المصرفية بالدولار: Xapo Bank Limited. خدمات البيتكوين: Xapo VASP Limited. <a href="https://www.fsc.gi/regulated-entities/search?regulated_text=xapo">GFSC</a></p></section><section><h2>الدفع بالهاتف</h2><p>البطاقة الافتراضية ليست محفظة هاتف. لم نتحقق من دعم Apple Pay أو Google Pay أو غيرهما؛ راجع Xapo بحسب بطاقتك ومنطقتك.</p></section></div>
+<section class="cost" id="cost-ar"><h2>قبل دفع رسوم العضوية</h2><p>العضوية السنوية: 1,000 دولار أمريكي. تحقّق من الإقامة والوثائق وسعر الصرف ورسوم البطاقة. وفق Xapo، الخدمة غير متاحة للمقيمين في الولايات المتحدة.</p><p>هذه المعلومات للمقيمين في الأماكن التي تتوفر فيها الخدمة ويُسمح باستخدامها. لا تستهدف المقيمين في بر الصين الرئيسي ولا تشرح طرق تجاوز القيود.</p></section>
+<section class="referral">
+<h2>رمز الإحالة</h2><h3 class="ref-value">قد تبلغ التكلفة الصافية للسنة الأولى نحو 500 دولار</h3><p>تُدفع أولاً رسوم قدرها 1,000 دولار. باستخدام هذا الرمز، يمكن للعضو الجديد والمُحيل الحصول على مكافأة لمرة واحدة بقيمة 500 دولار لكل منهما بعد 33 يوماً من العضوية المدفوعة واستيفاء الشروط. تُدفع عادةً بالبيتكوين، وبالدولار في البرنامج البريطاني. ليست خصماً فورياً ولا سعراً للتجديد. <a href="https://www.xapobank.com/en/referral">Xapo</a></p>
+<p class="source">للمملكة المتحدة برنامج منفصل بالدولار، فلا تفترض أن هذا الرمز يسري هناك. <a href="https://www.xapobank.com/en/referral-uk">Xapo UK</a></p>
+<p class="source">يتطلب استرداد الرسوم الأولى لمن يستوفي الشروط إخطار Xapo بإغلاق الحساب خلال 30 يوماً من قبول الشروط والدفع. إذا كنت تفكر في الاسترداد، فلا تنتظر انتهاء التحقق بعد 33 يوماً. <a href="https://legal.xapobank.com/tos/bank">Xapo § 18</a></p>
+<label class="ref-check"><input type="checkbox" class="ref-eligible"> <span>تحققت من السماح باستخدام الخدمة وبرنامج الإحالة في مكان إقامتي.</span></label>
+<div class="ref-actions" hidden><input dir="ltr" aria-label="رمز الإحالة" class="ref-code" value="UKG-KVD-BU" readonly><button type="button" class="button secondary" data-done="تم النسخ" data-fallback="انسخ الرمز المحدد يدوياً.">نسخ الرمز</button><span class="ref-status" role="status"></span></div>
+</section>
+<footer><p>قد أتلقى مقابلاً عن الإحالات المؤهلة. هذه ليست نصيحة مالية أو قانونية أو ضريبية.</p><p class="source">المصادر الرسمية: <a href="https://www.xapobank.com/en/membership">العضوية</a> · <a href="https://www.xapobank.com/en/help/faq/payments-and-global-transfers">التحويلات والبطاقة</a> · <a href="https://www.xapobank.com/en/help/faq/wealth-and-yield">الادخار والمخاطر</a> · <a href="https://legal.xapobank.com/misc/members-referrals">شروط الإحالة</a></p><p class="stamp">آخر تحديث · <time datetime="2026-12-14">2026-12-14</time></p></footer>
+</article>
+</main>
+<script>
+"use strict";
+const panels=[...document.querySelectorAll("[data-lang]")];
+const control=document.querySelector("#language");
+const labels={"en":"Language","zh-CN":"选择语言","zh-TW":"選擇語言","ja":"言語","es":"Idioma","pt":"Idioma","fr":"Langue","ko":"언어","ar":"اللغة"};
+function setLanguage(locale, updateUrl) {
+  const selected=panels.find(p=>p.dataset.lang===locale)||panels[0];
+  panels.forEach(p=>{p.hidden=p!==selected;});
+  document.documentElement.lang=selected.lang;
+  document.documentElement.dir=selected.dir;
+  document.title=selected.dataset.title;
+  control.value=selected.lang;
+  document.querySelector("#locale-label").textContent=labels[selected.lang];
+  if(updateUrl) {
+    const url=new URL(location.href);
+    url.searchParams.set("lang",selected.lang);
+    url.hash="";
+    try {history.replaceState(null,"",url);} catch {}
+  }
+}
+control.addEventListener("change",()=>setLanguage(control.value,true));
+const url=new URL(location.href);
+const fragment=url.hash.slice(6);
+setLanguage(url.searchParams.get("lang")||(url.hash.startsWith("#cost-")?fragment:"en"),false);
+document.querySelector("#locale").hidden=false;
+for (const section of document.querySelectorAll(".referral")) {
+  const check = section.querySelector(".ref-eligible");
+  const controls = section.querySelector(".ref-actions");
+  const field = section.querySelector(".ref-code");
+  const button = controls.querySelector("button");
+  const status = section.querySelector(".ref-status");
+  check.checked = false;
+  check.addEventListener("change", () => {
+    controls.hidden = !check.checked;
+    status.textContent = "";
+  });
+  button.addEventListener("click", async () => {
+    if (!check.checked) return;
+    try {
+      await navigator.clipboard.writeText(field.value);
+      status.textContent = button.dataset.done;
+    } catch {
+      field.focus();
+      field.select();
+      status.textContent = button.dataset.fallback;
+    }
+  });
+}
+</script>
 </body>
 </html>
