@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《Attention Is All You Need》之后：Transformer 的八位作者去了哪里？ | Ziyu</title>
+<meta name="description" content="从 2017 年原论文和中文译读，到八位作者的分工、去向、著作、访谈和产品。">
+<link rel="canonical" href="https://ziyu.co/blog/attention-is-all-you-need-authors">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Ziyu.co">
+<meta property="og:title" content="《Attention Is All You Need》之后：Transformer 的八位作者去了哪里？">
+<meta property="og:description" content="从 2017 年原论文和中文译读，到八位作者的分工、去向、著作、访谈和产品。">
+<meta property="og:url" content="https://ziyu.co/blog/attention-is-all-you-need-authors">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "《Attention Is All You Need》之后：Transformer 的八位作者去了哪里？", "description": "从 2017 年原论文和中文译读，到八位作者的分工、去向、著作、访谈和产品。", "inLanguage": "zh-CN", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "mainEntityOfPage": "https://ziyu.co/blog/attention-is-all-you-need-authors", "author": {"@type": "Person", "name": "Ziyu", "url": "https://ziyu.co/about.html"}}</script>
+<script defer src="/assets/js/article-share.js"></script>
+<style>
+    :root {
+        --bg: #f5f3ee;
+        --ink: #1a1a1a;
+        --muted: #5f635d;
+        --line: #e0dbd3;
+        --accent: #0f766e;
+        --panel: #faf9f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--bg);
+        font: 17px/1.9 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        overflow-wrap: anywhere;
+    }
+    main { width: min(100%, 760px); margin: auto; padding: 52px 22px 64px; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    h1, h2, h3, h4 { line-height: 1.45; }
+    h1 { margin: 16px 0; font-size: clamp(28px, 5.6vw, 43px); }
+    h2 { margin: 44px 0 14px; font-size: clamp(24px, 4vw, 29px); }
+    h3 { margin: 5px 0 10px; font-size: 22px; }
+    h4 { margin: 0; font-size: 18px; }
+    p { margin: 0 0 16px; }
+    header { margin: 26px 0 32px; }
+    .cover { margin: 22px 0 0; }
+    .cover img { display: block; width: 100%; height: auto; border-radius: 12px; }
+    .article-share { margin-top: 18px; font-size: 14px; }
+    .share-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .share-actions button {
+        min-height: 44px;
+        padding: 8px 15px;
+        font: inherit;
+        color: var(--accent);
+        background: var(--panel);
+        border: 1px solid #bacac3;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+    .share-actions button:hover { background: #edf2ed; }
+    .share-actions button:focus-visible, .share-manual input:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+    }
+    .share-tip, .share-status, .share-manual { color: var(--muted); margin: 8px 0 0; }
+    .share-status:empty { margin: 0; }
+    .share-manual input {
+        display: block;
+        width: 100%;
+        margin-top: 4px;
+        padding: 8px;
+        font: inherit;
+        color: var(--ink);
+        background: var(--panel);
+        border: 1px solid var(--line);
+    }
+    .lead { font-size: 20px; }
+    .back, .meta, .event-meta, .source-links, .reading-note { font-size: 14px; }
+    .back, .meta, .reading-note { color: var(--muted); }
+    .toc, .listening { padding: 18px 20px; background: var(--panel); border: 1px solid var(--line); }
+    .toc { margin: 28px 0; }
+    .toc a { display: block; width: fit-content; }
+    .event { border-top: 1px solid var(--line); padding: 22px 0 16px; }
+    .event-meta { margin: 0; color: var(--accent); font-weight: 650; }
+    .source-links { margin-bottom: 8px; }
+    .listening { margin: 20px 0 4px; }
+    .listening p { margin: 8px 0 12px; font-size: 14px; color: var(--muted); }
+    .listening dl { margin: 0; }
+    .listening dt { margin-top: 12px; font-size: 15px; font-weight: 650; }
+    .listening dd { margin: 2px 0 0; font-size: 15px; }
+    .reading-note { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 18px; }
+    [id] { scroll-margin-top: 20px; }
+    @media (max-width: 600px) {
+        main { padding: 30px 17px 42px; }
+        body { font-size: 16px; }
+        .lead { font-size: 18px; }
+        h3 { font-size: 20px; }
+    }
+
+main{width:min(100%,880px)}
+h3{margin-top:28px}
+.toc{border-radius:10px}
+.toc div{display:flex;flex-wrap:wrap;gap:4px 17px;margin-top:4px}
+.toc a{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+.table-wrap{max-width:100%;overflow-x:auto;margin:0 0 24px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.table-wrap:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.table-wrap table{border-collapse:collapse;min-width:555px;width:100%;font-size:15px;line-height:1.65}
+.table-wrap th,.table-wrap td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.table-wrap tbody tr:last-child td{border-bottom:0}
+.table-wrap th{background:#edece5}
+.table-wrap td:first-child{min-width:96px}
+.table-wrap tr:nth-child(even){background:#f4f3ed}
+@media(max-width:600px){
+ .table-wrap table{min-width:0;table-layout:fixed;font-size:13px;line-height:1.55}
+ .table-wrap th,.table-wrap td{padding:8px 6px}
+ .table-wrap th:first-child{width:23%}
+ .table-wrap th:nth-child(2){width:32%}
+ #listening + p + .table-wrap th:first-child{width:18%}
+}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="/#blog">← 返回最新文章</a>
+<article>
+<header>
+<h1>《Attention Is All You Need》之后：Transformer 的八位作者去了哪里？</h1>
+<p class="meta"><time datetime="2026-12-20">2026 年 12 月 20 日</time> · Ziyu</p>
+            <div class="article-share" data-article-share role="group" aria-label="分享文章" hidden>
+                <div class="share-actions">
+                    <button type="button" data-share hidden>分享文章</button>
+                    <button type="button" data-copy>复制链接</button>
+                </div>
+                <p class="share-tip" data-wechat-tip hidden>在微信里，点右上角「···」后选择「转发给朋友」或「分享到朋友圈」。</p>
+                <div class="share-manual" data-manual-link hidden>
+                    <label for="manual-share-url">文章链接</label>
+                    <input id="manual-share-url" type="url" readonly>
+                </div>
+                <p class="share-status" role="status"></p>
+            </div>
+</header>
+<p><em>资料核对：2026 年 12 月 19 日。职务和公司状态以文中日期及所引来源为准。</em></p>
+<p class="lead">2017 年，八个人一起交出了一篇机器翻译论文。九年后，论文作者的工作里，有企业搜索、有会和用户聊天的虚构角色，还有 RNA 药物研究。做药的是 Jakob Uszkoreit。当初也是他提出：为什么不把循环网络换成自注意力？</p>
+<p>这个细节不在摘要，在<a href="https://arxiv.org/pdf/1706.03762#page=1">论文第一页的脚注</a>。那段脚注写了谁提出设想、谁搭出原型、谁调模型、谁把训练工具重做了一遍。八个人都标为共同贡献者，列名随机。今天我们熟悉的是一个叫 Transformer 的名字，但当时，想法、实验和工具缺了哪一步都很难走下去。</p>
+<p>把八个人的后来放在一起看，还有一个更有意思的问题：<strong>一群人曾经一起解决同一个问题，为什么后来选择了这么不同的问题？</strong></p>
+<p>只想读论文，从 <a href="https://arthurchiao.art/blog/attention-is-all-you-need-zh/">Arthur Chiao 中文全译</a>配<a href="https://www.bilibili.com/video/BV1pu411o7BE/">李沐中文精读</a>开始；只想听一期，从 <a href="https://www.nvidia.com/en-us/on-demand/session/gtc24-s63046/">GTC 作者圆桌</a>开始。</p>
+<nav class="toc" aria-label="文章目录"><strong>阅读导航</strong><div><a href="#authors">八位作者速览</a><a href="#paper">原论文与译读</a><a href="#profiles">人物与产品</a><a href="#listening">12 期导听</a><a href="#books">著作</a></div></nav><h2 id="authors">八个人，当年与现在</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="资料对照表，窄屏可横向滚动"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>作者</th>
+<th>2017 年在做什么</th>
+<th>截至 2026 年 12 月的公开去向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://x.com/ashVaswani">Ashish Vaswani</a></td>
+<td>Google Brain：与 Illia 搭初代模型</td>
+<td>个人资料列 NVIDIA；曾联合创办 Adept、Essential AI</td>
+</tr>
+<tr>
+<td><a href="https://x.com/NoamShazeer">Noam Shazeer</a></td>
+<td>Google Brain：缩放点积、多头注意力、位置表示</td>
+<td>本人宣布加入 OpenAI；曾联合创办 Character.AI</td>
+</tr>
+<tr>
+<td><a href="https://x.com/nikiparmar09">Niki Parmar</a></td>
+<td>Google Research：实现、调优和评估多种模型变体</td>
+<td>公开简介标注 Anthropic；曾联合创办 Adept、Essential AI</td>
+</tr>
+<tr>
+<td><a href="https://x.com/kyosu">Jakob Uszkoreit</a></td>
+<td>Google Research：提议用自注意力替代循环网络</td>
+<td>Inceptive 联合创始人兼 CEO，做 AI 辅助药物研发</td>
+</tr>
+<tr>
+<td><a href="https://x.com/YesThisIsLion">Llion Jones</a></td>
+<td>Google Research：早期代码、实验、推理和可视化</td>
+<td>Sakana AI 联合创始人兼 CTO，做模型与智能体研究</td>
+</tr>
+<tr>
+<td><a href="https://x.com/aidangomez">Aidan N. Gomez</a></td>
+<td>多伦多大学本科生；在 Google Brain 做 Tensor2Tensor</td>
+<td>Cohere 联合创始人兼 CEO，做企业模型和 AI 工具</td>
+</tr>
+<tr>
+<td><a href="https://x.com/lukaszkaiser">Łukasz Kaiser</a></td>
+<td>Google Brain：与 Gomez 共建 Tensor2Tensor</td>
+<td>曾在 OpenAI 做推理模型研究；当前职务未独立核实</td>
+</tr>
+<tr>
+<td><a href="https://x.com/ilblackdragon">Illia Polosukhin</a></td>
+<td>研究在 Google Research 完成；与 Ashish 搭初代模型</td>
+<td>联合创办 NEAR Protocol 和 NEAR AI，探索隐私与用户控制</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paper">一、论文改变了什么？</h2>
+<p>初版于 2017 年 6 月 12 日提交到 arXiv，同年发表于 NIPS（今天的 NeurIPS）。当时常见的翻译架构往往用循环网络逐步处理输入，再加注意力帮助解码。Transformer 把注意力变成序列里交换信息的主要机制，不再依赖循环或卷积来做这件事。</p>
+<p>可以把自注意力理解为：处理一个词时，模型给上下文里的其他词分配不同权重，再把相关信息汇集回来。多头注意力让同一句话里的不同关系可以分别建模。没有循环过程来提供顺序，模型另加位置编码；原版也有前馈层、残差连接和归一化。所以标题不是说网络里<strong>只有</strong>注意力，而是说用注意力就可以承担原先主要由循环或卷积承担的序列信息交互。</p>
+<p>最有影响的是训练方式：编码器各位置能并行处理，训练时解码器也可以用掩码在不偷看后文的前提下并行算多个位置。<strong>这不等于生成时一次吐出所有词</strong>，原论文的解码仍是自回归的。arXiv v7 报告，大模型在 WMT 2014 英德翻译任务上得到 28.4 BLEU。论文记载，这一规模的模型用 8 块 NVIDIA P100 训练约 3.5 天。论文也做了英文句法分析；它并没有在 2017 年就造出今天的聊天模型。初代 Transformer 是编码器—解码器架构，后来 GPT 所用的是解码器式路线，不能直接画等号。<a href="https://arxiv.org/pdf/1706.03762">原论文 §3、§4、§6</a> · <a href="https://papers.neurips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html">NeurIPS 论文页</a></p>
+<p><strong>回到 2017 年。</strong> 可以先看 <a href="https://research.google/blog/transformer-a-novel-neural-network-architecture-for-language-understanding/">Jakob 在 Google Research 写的同期介绍</a>，里面用一句话解释模型如何判断 bank 指的是河岸还是银行。再翻 <a href="https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Reviews.html">NeurIPS 原始评审</a>，看看评审当时还想知道什么，例如模型在长句上的表现。</p>
+<h3 id="中文翻译和解读索引">中文翻译和解读索引</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="资料对照表，窄屏可横向滚动"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>入口</th>
+<th>类型</th>
+<th>适合怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/1706.03762v1">arXiv 初版</a> / <a href="https://arxiv.org/pdf/1706.03762">v7 PDF</a></td>
+<td>原文</td>
+<td>查历史用初版，查作者贡献、架构和实验用 PDF。引用实验数字时注明版本。</td>
+</tr>
+<tr>
+<td><a href="https://arthurchiao.art/blog/attention-is-all-you-need-zh/">Arthur Chiao：Transformer 论文中文全译</a></td>
+<td>民间全译</td>
+<td>想跟着摘要、架构图和公式完整读一遍，首推这版。</td>
+</tr>
+<tr>
+<td><a href="https://veuxuncafe.github.io/posts/attention-is-all-you-need/">《注意力就是你所需要的一切》中英对照</a></td>
+<td>民间逐段翻译</td>
+<td>想用中文读正文、同时对照英文公式和术语。不是官方译本，疑义回查原文。</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1pu411o7BE/">李沐：Transformer 论文逐段精读</a> · <a href="https://www.youtube.com/watch?v=nzqlFIcCSWQ">YouTube</a></td>
+<td>中文视频精读</td>
+<td>先看架构图的讲解，再回正文看 §3 和 §4。适合想知道作者为什么这么设计的人。</td>
+</tr>
+<tr>
+<td><a href="https://jalammar.github.io/illustrated-transformer/">Jay Alammar：The Illustrated Transformer</a> · <a href="https://cloud.tencent.cn/developer/article/1744245">Datawhale 中文译读</a></td>
+<td>图解，不是论文译本</td>
+<td>先弄清编码器和解码器各在做什么，再看 Q、K、V 如何计算。</td>
+</tr>
+<tr>
+<td><a href="https://nlp.seas.harvard.edu/annotated-transformer/">Harvard NLP：The Annotated Transformer</a> · <a href="https://github.com/mcxiaoxiao/annotated-transformer-Chinese">社区中文代码注解</a></td>
+<td>PyTorch 注释实现</td>
+<td>适合边读边跑；实现为教学重排，不是原作者的训练代码，也不是论文逐字翻译。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="profiles">二、发完论文以后，他们选了哪些问题？</h2>
+<p><a href="https://arxiv.org/pdf/1706.03762#page=1">v7 首页脚注</a>将八人都列为共同贡献者，并明确说明<strong>列名顺序随机</strong>。论文还把设想、模型、实验和工具链的分工分别写了出来。下面按论文顺序列，不按贡献排名。</p>
+<h3 id="ashish-vaswani-x-ashvaswani">1. Ashish Vaswani · <a href="https://x.com/ashVaswani">X <span class="citation" data-cites="ashVaswani">@ashVaswani</span></a></h3>
+<p><strong>当时：</strong> Google Brain。与 Illia 一起设计并实现最初的 Transformer，参与整体研发。<br />
+<strong>后来：</strong> 和 Niki 等人联合创办 Adept、Essential AI。Adept 做能操作应用软件的助手；<a href="https://adept.ai/blog/adept-update/">Adept 2024 年公告</a>记录了部分当届团队加入 Amazon 和技术许可，不应把已离开的两人算进这批。Essential AI 的公开产物包括 <a href="https://essential.ai/">Rnj-1</a> 开放权重模型和训练数据项目。Vaswani 的<a href="https://www.linkedin.com/in/ashish-vaswani-99892181">个人资料</a>现列 NVIDIA；<a href="https://www.axios.com/2026/06/23/ai-lab-agi-google-deepmind-departures">媒体报道</a>指向 2026 年 6 月的团队招揽，未找到 NVIDIA 对他具体职务或 Essential AI 剩余业务的详细公告。</p>
+<h3 id="noam-shazeer-x-noamshazeer">2. Noam Shazeer · <a href="https://x.com/NoamShazeer">X <span class="citation" data-cites="NoamShazeer">@NoamShazeer</span></a></h3>
+<p><strong>当时：</strong> Google Brain。提出缩放点积注意力、多头注意力和不需训练参数的位置表示，参与多个技术环节。<br />
+<strong>后来：</strong> 联合创办 Character.AI，做用户可创建、对话的 AI 角色；其后回到 Google 参与 Gemini。<a href="https://x.com/NoamShazeer/status/2067400851438932297">2026 年 6 月本人宣布加入 OpenAI</a>，没有把未获证实的职务或团队列为事实。他已不负责旧公司的业务。Character.AI <a href="https://blog.character.ai/character-ai-receives-court-approval-for-sales-to-smirks-and-pangs-and-disney/">12 月 17 日公告</a>称法院批准将消费平台出售给 Smirks and Pangs；迪士尼拿到的是非独家许可等权益，并非收购平台。法院批准不等于交割完成。</p>
+<h3 id="niki-parmar-x-nikiparmar09">3. Niki Parmar · <a href="https://x.com/nikiparmar09">X <span class="citation" data-cites="nikiparmar09">@nikiparmar09</span></a></h3>
+<p><strong>当时：</strong> Google Research。在早期代码和 Tensor2Tensor 中设计、实现、调优和评估多种模型变体。<br />
+<strong>后来：</strong> 曾任 Adept 联合创始人兼 CTO，后与 Vaswani 创办 Essential AI。其<a href="https://x.com/nikiparmar09">公开个人简介</a>标注 Anthropic；可确认的是公开的任职关联，不推断她负责整个 Claude 或某条产品线。论文发表后，她以第一作者身份在 ICML 2018 发表 <a href="https://proceedings.mlr.press/v80/parmar18a.html">Image Transformer</a>，把这套架构用到了图像生成。想听她本人谈从实验到产品，优先看下文和 Vaswani 的联合访谈。</p>
+<h3 id="jakob-uszkoreit-x-kyosu">4. Jakob Uszkoreit · <a href="https://x.com/kyosu">X <span class="citation" data-cites="kyosu">@kyosu</span></a></h3>
+<p><strong>当时：</strong> Google Research。提出以自注意力替换循环网络，并发起实验。<br />
+<strong>现在：</strong> <a href="https://www.inceptive.life/">Inceptive</a> 联合创始人、CEO，从语言模型转向用 AI 辅助 RNA 药物发现。<a href="https://investors.alnylam.com/press-release?id=12c82628-531a-443b-b21b-26cc5b51230b">Alnylam 合作公告</a>确认其职务和双方在 RNA 干扰药物上的研究合作。这是研发项目，不是药品已经获批，也不是一个面向消费者的聊天应用。</p>
+<h3 id="llion-jones-x-yesthisislion">5. Llion Jones · <a href="https://x.com/YesThisIsLion">X <span class="citation" data-cites="YesThisIsLion">@YesThisIsLion</span></a></h3>
+<p><strong>当时：</strong> Google Research。实验模型变体，负责初期代码，也做高效推理和可视化。<br />
+<strong>现在：</strong> 东京 <a href="https://sakana.ai/company-info/">Sakana AI</a> 联合创始人兼 CTO。研究方向包括 AI Scientist、Continuous Thought Machines，以及不同模型和智能体怎样协作。截至核对日，Sakana 已在 <a href="https://sakana.ai/sakana-code-release/">12 月 15 日发布 Sakana Code 和 Fugu Max v2</a>；前者是编码助手，后者是编排模型与智能体的系统。实验结果不等于这些架构已经取代 Transformer。</p>
+<h3 id="aidan-n.-gomez-x-aidangomez">6. Aidan N. Gomez · <a href="https://x.com/aidangomez">X <span class="citation" data-cites="aidangomez">@aidangomez</span></a></h3>
+<p><strong>当时：</strong> 论文署名单位为多伦多大学，研究在 Google Brain 完成；他是去 Google Brain 工作的<a href="https://www.utoronto.ca/news/making-impact-u-t-undergrad-co-authors-important-machine-learning-study-google">多伦多大学本科生</a>。与 Kaiser 设计并实现 Tensor2Tensor 的多个部分，加快实验迭代。<br />
+<strong>现在：</strong> <a href="https://cohere.com/blog/who-gets-to-build-the-frontier-for-ai">Cohere</a> 联合创始人、CEO。产品可以分三层：Command 做生成，Embed/Rerank 服务企业搜索，North 和 North Code 分别做企业知识工作与编码，支持私有部署场景。Cohere 与 Aleph Alpha 在 2026 年 9 月<a href="https://cohere.com/blog/cohere-and-aleph-alpha-sign-agreement">宣布签署协议</a>；Cohere 在 <a href="https://cohere.com/blog/cohere-expands-its-sovereign-ai-platform-with-aisle-and-cubic">11 月 13 日的公告</a>中将这笔交易列为当年已完成的并购之一。</p>
+<h3 id="łukasz-kaiser-x-lukaszkaiser">7. Łukasz Kaiser · <a href="https://x.com/lukaszkaiser">X <span class="citation" data-cites="lukaszkaiser">@lukaszkaiser</span></a></h3>
+<p><strong>当时：</strong> Google Brain 研究员，与 Gomez 共同设计并实现 Tensor2Tensor，替换早期代码，加快模型实验。<br />
+<strong>后来：</strong> <a href="https://forum.openai.com/public/events/virtual-event-learning-powerful-models-from-transformers-to-reasoners-and-beyond-dxm2qrm1au">OpenAI 官方活动</a>记录了他在 OpenAI 时做模型与推理研究。<a href="https://www.youtube.com/watch?v=N1geOimmdDo">2026 年 6 月访谈简介</a>称他是前 OpenAI 研究员；未找到本人或机构对离任日期或当前去向的明确说明，所以只把 OpenAI 列为已核实的履历，不写成现职。</p>
+<h3 id="illia-polosukhin-x-ilblackdragon">8. Illia Polosukhin · <a href="https://x.com/ilblackdragon">X <span class="citation" data-cites="ilblackdragon">@ilblackdragon</span></a></h3>
+<p><strong>当时：</strong> 论文脚注说明工作在 Google Research 完成；他与 Vaswani 设计并实现初代模型。<br />
+<strong>现在：</strong> NEAR Protocol、NEAR AI 的联合创办者，<a href="https://near.org/blog/enter-the-black-dragon-near-co-founder-joins-the-near-foundation-as-ceo">NEAR Foundation 公告</a>确认其 CEO 任命。他们做了两类东西：NEAR Protocol 是去中心化协议；<a href="https://near.ai/company">NEAR AI</a>做以隐私和可验证性为卖点的 AI 服务，公开产品包括 <a href="https://near.ai/blog/introducing-near-ai-cloud-private-chat">Cloud API 和 Private Chat</a>。产品方关于隐私和所有权的主张，不等于独立安全认证。</p>
+<h2 id="listening">三、播客与访谈：按推荐度收听</h2>
+<p>评分是本文的导听顺序，不是人物排名。<strong>★★★★★</strong>＝第一次了解这段历史就值得听；<strong>★★★★☆</strong>＝适合顺着某位作者或某条产品路线深挖；<strong>★★★☆☆</strong>＝具有时间切片价值。有些是公开录像而非传统播客，已注明。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="资料对照表，窄屏可横向滚动"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>推荐度</th>
+<th>节目</th>
+<th>听什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★★★★★</td>
+<td><a href="https://www.nvidia.com/en-us/on-demand/session/gtc24-s63046/">NVIDIA GTC：Transforming AI</a> · 2024 年 3 月，圆桌</td>
+<td>先听这一场。几位作者回顾注意力与并行计算为何走到一起，也谈研究怎么走向不同领域。<a href="https://blogs.nvidia.com/blog/gtc-2024-transformer-ai-research-panel-jensen/">会后记录</a>确认实际登台七位，Niki 未出席，不把预告当出席名单。</td>
+</tr>
+<tr>
+<td>★★★★★</td>
+<td><a href="https://www.dwarkesh.com/p/jeff-dean-and-noam-shazeer">Dwarkesh：Jeff Dean 与 Noam Shazeer</a> · 2025-02-12，附转录</td>
+<td>从 Google 的计算系统、早期语言模型讲到 Transformer、混合专家和 TPU。适合想弄明白为什么算法、训练系统和硬件常常要一起变的人。</td>
+</tr>
+<tr>
+<td>★★★★★</td>
+<td><a href="https://unsupervised-learning.simplecast.com/episodes/ep-58-google-researchers-noam-shazeer-and-jack-rae-on-scaling-test-time-compute-reactions-to-ilya-agi-xxqHoqkX">Unsupervised Learning：Noam Shazeer 与 Jack Rae</a> · <a href="https://www.youtube.com/watch?v=atMRWzgHEGg">视频</a></td>
+<td>两位当时的 Google 研究者讨论为什么回答时花更多算力可能有用，以及如何理解 Ilya Sutskever 的判断。和 Jeff Dean 那期对照，一个讲推理阶段的新问题，一个讲研究系统的来路。</td>
+</tr>
+<tr>
+<td>★★★★★</td>
+<td><a href="https://www.insightpartners.com/ideas/whats-around-the-corner-predictions-from-the-research-that-sparked-the-current-ai-explosion/">ScaleUp:AI：Niki Parmar 与 Ashish Vaswani</a> · 2023 录制、2024 公开，录像</td>
+<td>回顾早期实验如何显示并行处理的潜力，也讲作者自己没料到的采用速度。Niki 关于如何评估模型，而不只看规模的那段尤其值得听。</td>
+</tr>
+<tr>
+<td>★★★★★</td>
+<td><a href="https://www.mattturck.com/podcast/whats-next-for-ai-openais-ukasz-kaiser-transformer-co-author">MAD：Łukasz Kaiser，What’s Next for AI?</a> · 2025-11-26</td>
+<td>从逻辑、博弈和早期训练工具讲到推理模型。想专听论文故事，从 24:20 开始；想听推理模型怎么训练，从 11:39 开始。</td>
+</tr>
+<tr>
+<td>★★★★☆</td>
+<td><a href="https://www.youtube.com/watch?v=N1geOimmdDo">Unsupervised Learning：Łukasz Kaiser，AI Research Legend’s Honest Assessment of Where We Are</a> · 2026-06-03</td>
+<td>2025 年 MAD 那期讲推理模型怎么训练，这一期更适合听他质疑什么：下一词预测和更长推理是否足以带来泛化，Transformer 又会在哪些地方碰壁。</td>
+</tr>
+<tr>
+<td>★★★★☆</td>
+<td><a href="https://www.mattturck.com/podcast/inside-the-paper-that-changed-ai-forever-cohere-ceo-aidan-gomez-on-2025-agents">MAD：Aidan Gomez，Inside the Paper That Changed AI Forever</a> · 2025-06-05</td>
+<td>02:00 回到论文，24:04 讲为什么创办 Cohere，49:20 起讨论本地部署和 North。适合看懂一个研究项目如何变成与消费助手很不同的企业产品。</td>
+</tr>
+<tr>
+<td>★★★★☆</td>
+<td><a href="https://www.youtube.com/watch?v=DtePicx_kFY">MLST：Llion Jones 和 Luke Darlow</a> · 2025-11-23</td>
+<td>04:13 左右谈实验文化，29:12 左右进入 Continuous Thought Machines。重点不是猜谁会替代谁，而是听原作者为什么还要找新的架构。</td>
+</tr>
+<tr>
+<td>★★★★☆</td>
+<td><a href="https://www.beyondtheprompt.ai/episodes/61">Beyond the Prompt：Illia Polosukhin</a> · 2025-12-09</td>
+<td>从 Google 的 Transformer 讲到为什么转做 NEAR；约 13:24 谈创业转向，22:17 左右进入隐私和用户控制。后半是创业者的判断，不是对产品的独立评估。</td>
+</tr>
+<tr>
+<td>★★★★☆</td>
+<td><a href="https://omny.fm/shows/whats-your-problem/the-ai-pioneer-developing-new-kinds-of-medicine">What’s Your Problem?：Jakob Uszkoreit</a> · 2025-07-17</td>
+<td>适合非专业读者：从 Transformer 的起点谈到为什么转向 RNA 药物研发，以及他怎么看科研和创业的关系。</td>
+</tr>
+<tr>
+<td>★★★★☆</td>
+<td><a href="https://www.youtube.com/watch?v=1GbDTTK3aR4">Stanford：Ashish Vaswani 谈 Transformers</a> · 2023-11-07，讲座</td>
+<td>如果读过图解，想听作者从研究动机和架构演进把概念重新连起来，可以看这场。</td>
+</tr>
+<tr>
+<td>★★★☆☆</td>
+<td><a href="https://www.youtube.com/watch?v=emCoG-hA7AE">No Priors：Noam Shazeer，Your AI Friends Have Awoken</a> · 2023-04-13</td>
+<td>约 13:53 开始讲 Character.AI 的来历，之后聊用户为什么愿意和虚构角色持续对话。适合回看创业初期如何定义问题，不代表公司今天的状态。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="books">四、他们写过什么书？</h2>
+<p>目前能明确核实、由原论文作者本人署名出版的专著：</p>
+<ul>
+<li><strong>Łukasz Kaiser，《Logic and Games on Automatic Structures: Playing with Quantifiers and Decompositions》</strong>，<a href="https://link.springer.com/book/10.1007/978-3-642-22807-0">Springer，2011</a>，另见这本书所据的 <a href="https://publications.rwth-aachen.de/record/50374">2008 年开放博士论文</a>。这是关于逻辑、博弈和自动结构的研究专著，不是一本 Transformer 入门书。听完他的访谈再翻，会看到他做语言模型之前在研究什么。</li>
+</ul>
+<p>在本次核对的出版社、个人及机构资料中，其余七位未找到能确认的个人正式出版书目；这不等于他们从未出书。Illia 的 <a href="https://ilblackdragon.substack.com/p/introducing-attention"><em>Attention</em></a> 是通讯，不是书。若想读真正讲 Transformer 的书，推荐 <a href="https://www.oreilly.com/library/view/hands-on-large-language/9781098150952/"><em>Hands-On Large Language Models</em></a> 第三章，作者是 <strong>Jay Alammar 和 Maarten Grootendorst</strong>，不是原论文作者。</p>
+<h2 id="why-read">五、为什么现在还值得回头读？</h2>
+<p>最耐读的部分，可能是首页下面那段作者分工。有人先问能不能去掉循环，有人让这个想法在代码里跑起来，有人反复找出哪里不行，还有人重做训练工具，让整个团队更快得到下一轮结果。后来的故事常从一个人或一家公司讲起，但论文留下的是这些工作如何互相接上。</p>
+<p>如果手上只有一小时：先看李沐精读里的结构图解，再听 GTC 圆桌的一段，然后回到论文首页，把作者脚注重新读一遍。等下一次看到某个产品说自己用上了更先进的架构，不妨再问一句：<strong>它改变的是模型能做什么，还是让团队更快知道什么做不成？</strong> 两件事都可能重要，却不是同一件事。</p>
+
+<a class="back" href="/#blog">← 返回最新文章</a>
+</article>
+</main>
+</body>
+</html>
